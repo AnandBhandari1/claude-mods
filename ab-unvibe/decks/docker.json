@@ -1,0 +1,398 @@
+{
+  "id": "docker",
+  "title": "Docker",
+  "match": [
+    "Dockerfile",
+    "docker-compose.yml",
+    "compose.yaml"
+  ],
+  "slides": [
+    {
+      "kind": "definition",
+      "heading": "Docker",
+      "description": "Docker is a tool that packs an app with everything it needs into one unit. That unit runs the same way on any computer that has Docker.",
+      "eli5": "It is like a lunch box. Your food, spoon and napkin are all inside, so you can eat anywhere.",
+      "code": "docker --version"
+    },
+    {
+      "kind": "definition",
+      "heading": "Image",
+      "description": "An image is a read-only package with the app, its libraries and its settings. You start containers from an image.",
+      "eli5": "It is like a cake recipe with all the ingredients measured. You can bake many cakes from one recipe.",
+      "code": "docker pull nginx"
+    },
+    {
+      "kind": "definition",
+      "heading": "Container",
+      "description": "A container is a running copy of an image. It is separate from other containers and from your computer's own programs.",
+      "eli5": "It is like one cake baked from the recipe. You can eat it or throw it away, and the recipe stays the same.",
+      "code": "docker run nginx"
+    },
+    {
+      "kind": "quiz",
+      "question": "Which one is a running copy that you can start and stop?",
+      "choices": [
+        "A container",
+        "An image",
+        "A Dockerfile",
+        "A registry"
+      ],
+      "answer": 0,
+      "explanation": "A container is a running copy of an image. The image itself is read-only and does not run."
+    },
+    {
+      "kind": "cheatsheet",
+      "heading": "Run containers",
+      "items": [
+        {
+          "cmd": "docker run nginx",
+          "does": "Starts a new container from the nginx image"
+        },
+        {
+          "cmd": "docker run -d nginx",
+          "does": "Starts it in the background"
+        },
+        {
+          "cmd": "docker run --name web nginx",
+          "does": "Gives the container the name web"
+        },
+        {
+          "cmd": "docker run --rm nginx",
+          "does": "Removes the container when it stops"
+        },
+        {
+          "cmd": "docker run -it ubuntu bash",
+          "does": "Opens a shell inside a new container"
+        }
+      ]
+    },
+    {
+      "kind": "cheatsheet",
+      "heading": "See and stop containers",
+      "items": [
+        {
+          "cmd": "docker ps",
+          "does": "Lists running containers"
+        },
+        {
+          "cmd": "docker ps -a",
+          "does": "Lists all containers, also stopped ones"
+        },
+        {
+          "cmd": "docker stop web",
+          "does": "Stops the container named web"
+        },
+        {
+          "cmd": "docker start web",
+          "does": "Starts a stopped container again"
+        },
+        {
+          "cmd": "docker rm web",
+          "does": "Removes a stopped container"
+        }
+      ]
+    },
+    {
+      "kind": "definition",
+      "heading": "Dockerfile",
+      "description": "A Dockerfile is a text file with the steps to build an image. Each line is one instruction, such as FROM, COPY or RUN.",
+      "eli5": "It is like the written steps of a recipe. Follow them from top to bottom and you get the cake mix.",
+      "code": "docker build -t myapp ."
+    },
+    {
+      "kind": "cheatsheet",
+      "heading": "Dockerfile instructions",
+      "items": [
+        {
+          "cmd": "FROM node:22",
+          "does": "Sets the base image to build on"
+        },
+        {
+          "cmd": "WORKDIR /app",
+          "does": "Sets the folder for the next steps"
+        },
+        {
+          "cmd": "COPY . .",
+          "does": "Copies files from your project into the image"
+        },
+        {
+          "cmd": "RUN npm install",
+          "does": "Runs a command while building the image"
+        },
+        {
+          "cmd": "EXPOSE 3000",
+          "does": "Notes which port the app listens on"
+        },
+        {
+          "cmd": "CMD [\"node\", \"server.js\"]",
+          "does": "Sets the command that runs when a container starts"
+        }
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "Which Dockerfile instruction sets the default command that runs when a container starts?",
+      "choices": [
+        "RUN",
+        "CMD",
+        "COPY",
+        "EXPOSE"
+      ],
+      "answer": 1,
+      "explanation": "CMD sets the default start command. RUN runs a command at build time, not when the container starts."
+    },
+    {
+      "kind": "definition",
+      "heading": "Layer",
+      "description": "An image is made of layers. Each Dockerfile instruction adds one layer, and Docker reuses a layer from its cache when nothing in that step changed.",
+      "eli5": "It is like a stack of pancakes. If only the top pancake changes, you keep the ones below and cook just the top again.",
+      "code": "docker history myapp"
+    },
+    {
+      "kind": "mistake",
+      "heading": "Copying all code before installing packages",
+      "mistake": "You copy the whole project first and then install packages. Every small code change makes Docker install all packages again.",
+      "fix": "Copy only the package files first, install, and then copy the rest of the code. The install layer stays in the cache.",
+      "code": "COPY package*.json ./"
+    },
+    {
+      "kind": "quiz",
+      "question": "Why copy package.json and install packages before copying the rest of the code?",
+      "choices": [
+        "It makes the image smaller",
+        "It is required by Docker",
+        "The install layer is reused from cache when only code changes",
+        "It makes the container start faster"
+      ],
+      "answer": 2,
+      "explanation": "Docker reuses a layer when its inputs did not change. If only your code changes, the package install step is taken from cache."
+    },
+    {
+      "kind": "definition",
+      "heading": "Tag",
+      "description": "A tag is a label on an image, usually a version. The full name is image:tag, and Docker uses the tag latest when you give none.",
+      "eli5": "It is like the size label on a shirt. The shirt is the same style, and the label tells you which one you picked.",
+      "code": "docker pull node:22"
+    },
+    {
+      "kind": "mistake",
+      "heading": "Using the latest tag",
+      "mistake": "You write FROM node or node:latest. The image can change on any day, and a build that worked last week can break.",
+      "fix": "Write a version tag, so the base image does not jump to a new major version. For the exact same image every time, write the full version or a digest.",
+      "code": "FROM node:22"
+    },
+    {
+      "kind": "definition",
+      "heading": "Registry",
+      "description": "A registry is a server that stores images. Docker Hub is the default one, and you push images to it and pull images from it.",
+      "eli5": "It is like a library for recipes. You take a recipe out, or you put your own recipe in for others.",
+      "code": "docker push myname/myapp:1.0"
+    },
+    {
+      "kind": "cheatsheet",
+      "heading": "Images",
+      "items": [
+        {
+          "cmd": "docker images",
+          "does": "Lists images on your computer"
+        },
+        {
+          "cmd": "docker build -t myapp:1.0 .",
+          "does": "Builds an image from the Dockerfile here"
+        },
+        {
+          "cmd": "docker pull nginx",
+          "does": "Downloads an image from the registry"
+        },
+        {
+          "cmd": "docker push myname/myapp:1.0",
+          "does": "Uploads an image to the registry"
+        },
+        {
+          "cmd": "docker rmi myapp:1.0",
+          "does": "Removes an image"
+        }
+      ]
+    },
+    {
+      "kind": "definition",
+      "heading": "Port mapping",
+      "description": "A container has its own ports. Port mapping joins a port on your computer to a port in the container, written as host:container.",
+      "eli5": "It is like a doorbell wire. You press the button outside the house and the bell rings inside.",
+      "code": "docker run -p 8080:80 nginx"
+    },
+    {
+      "kind": "quiz",
+      "question": "What does -p 8080:80 mean in docker run?",
+      "choices": [
+        "Container port 8080 goes to host port 80",
+        "The container may use ports 80 to 8080",
+        "The container gets 8080 MB of memory",
+        "Host port 8080 goes to container port 80"
+      ],
+      "answer": 3,
+      "explanation": "The order is host:container. You open localhost:8080 on your computer and it reaches port 80 inside the container."
+    },
+    {
+      "kind": "definition",
+      "heading": "Volume",
+      "description": "A volume is storage that Docker manages outside the container. The data stays even when the container is removed.",
+      "eli5": "It is like a locker at school. You can change your school bag, and your things in the locker are still there.",
+      "code": "docker run -e POSTGRES_PASSWORD=secret -v mydata:/var/lib/postgresql postgres:18"
+    },
+    {
+      "kind": "quiz",
+      "question": "A container wrote files inside itself, with no volume. You run docker rm on it. What happens to the files?",
+      "choices": [
+        "They are deleted with the container",
+        "They move to the image",
+        "They stay in a hidden volume",
+        "They are copied to your home folder"
+      ],
+      "answer": 0,
+      "explanation": "Files written inside a container live in its own writable layer. Removing the container removes that layer, so use a volume for data you want to keep."
+    },
+    {
+      "kind": "definition",
+      "heading": "Bind mount",
+      "description": "A bind mount shows a folder from your computer inside the container. A change on one side is seen on the other side at once.",
+      "eli5": "It is like a window between two rooms. Both rooms see the same thing through it.",
+      "code": "docker run -v $(pwd):/app node:22"
+    },
+    {
+      "kind": "definition",
+      "heading": "Network",
+      "description": "A Docker network lets containers talk to each other. Containers on the same user-made network can reach each other by container name.",
+      "eli5": "It is like a group chat. Everyone in the group can message each other by name.",
+      "code": "docker network create mynet"
+    },
+    {
+      "kind": "cheatsheet",
+      "heading": "Volumes and networks",
+      "items": [
+        {
+          "cmd": "docker volume ls",
+          "does": "Lists volumes"
+        },
+        {
+          "cmd": "docker volume create mydata",
+          "does": "Makes a new volume"
+        },
+        {
+          "cmd": "docker volume rm mydata",
+          "does": "Removes a volume and its data"
+        },
+        {
+          "cmd": "docker network ls",
+          "does": "Lists networks"
+        },
+        {
+          "cmd": "docker network create mynet",
+          "does": "Makes a new network"
+        }
+      ]
+    },
+    {
+      "kind": "cheatsheet",
+      "heading": "Logs and exec",
+      "items": [
+        {
+          "cmd": "docker logs web",
+          "does": "Shows the output of the container web"
+        },
+        {
+          "cmd": "docker logs -f web",
+          "does": "Keeps showing new output as it comes"
+        },
+        {
+          "cmd": "docker exec -it web sh",
+          "does": "Opens a shell inside a running container"
+        },
+        {
+          "cmd": "docker inspect web",
+          "does": "Shows all details of the container as JSON"
+        },
+        {
+          "cmd": "docker stats",
+          "does": "Shows live CPU and memory use"
+        }
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "How do you see the output of a running container named web?",
+      "choices": [
+        "docker show web",
+        "docker logs web",
+        "docker cat web",
+        "docker print web"
+      ],
+      "answer": 1,
+      "explanation": "docker logs shows what the container wrote to its output. Add -f to keep following new lines."
+    },
+    {
+      "kind": "definition",
+      "heading": "Docker Compose",
+      "description": "Docker Compose starts many containers together from one file, usually compose.yaml. The file lists each service with its image, ports and volumes.",
+      "eli5": "It is like a full meal plan. One page says which dishes to cook, and you start all of them with one word.",
+      "code": "docker compose up"
+    },
+    {
+      "kind": "cheatsheet",
+      "heading": "Compose commands",
+      "items": [
+        {
+          "cmd": "docker compose up -d",
+          "does": "Creates and starts all services in the background"
+        },
+        {
+          "cmd": "docker compose down",
+          "does": "Stops and removes the containers and the network"
+        },
+        {
+          "cmd": "docker compose ps",
+          "does": "Lists the services and their state"
+        },
+        {
+          "cmd": "docker compose logs -f",
+          "does": "Follows the output of all services"
+        },
+        {
+          "cmd": "docker compose build",
+          "does": "Builds the images of the services"
+        }
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "What does docker compose up -d do?",
+      "choices": [
+        "It deletes all services",
+        "It only downloads the images",
+        "It creates and starts all services in the background",
+        "It starts the services in debug mode"
+      ],
+      "answer": 2,
+      "explanation": "up creates and starts the services in the compose file. The -d flag means detached, so they run in the background."
+    },
+    {
+      "kind": "mistake",
+      "heading": "Putting secrets in the image",
+      "mistake": "You copy a .env file or write a password in the Dockerfile. Anyone who gets the image can read it from the layers.",
+      "fix": "Keep secrets out of the image. Add .env to .dockerignore and pass values when the container starts.",
+      "code": "docker run --env-file .env myapp"
+    },
+    {
+      "kind": "quiz",
+      "question": "What does docker system prune remove by default?",
+      "choices": [
+        "All images and all volumes",
+        "Only running containers",
+        "Only the Docker program itself",
+        "Stopped containers, unused networks, dangling images and build cache"
+      ],
+      "answer": 3,
+      "explanation": "By default it removes stopped containers, unused networks, dangling images and unused build cache. Volumes are kept unless you add --volumes."
+    }
+  ]
+}

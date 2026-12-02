@@ -1,0 +1,292 @@
+{
+  "id": "terminal",
+  "title": "Terminal and shell",
+  "match": [],
+  "slides": [
+    {
+      "kind": "definition",
+      "heading": "Shell",
+      "description": "The shell is the program that reads the commands you type and runs them. zsh and bash are two common shells.",
+      "eli5": "It is like a waiter. You tell the waiter what you want, and the waiter brings it from the kitchen.",
+      "code": "echo $SHELL"
+    },
+    {
+      "kind": "definition",
+      "heading": "Working directory",
+      "description": "The working directory is the folder you are in right now. Commands act on this folder unless you give another path.",
+      "eli5": "It is the room you are standing in. If someone says \"pick up the ball\", you look in this room.",
+      "code": "pwd"
+    },
+    {
+      "kind": "definition",
+      "heading": "Absolute and relative path",
+      "description": "An absolute path starts from the root with /. A relative path starts from the folder you are in now.",
+      "eli5": "An absolute path is a full home address. A relative path is \"two doors to the left of here\".",
+      "code": "cd ../docs"
+    },
+    {
+      "kind": "cheatsheet",
+      "heading": "Navigation",
+      "items": [
+        {"cmd": "pwd", "does": "Prints the current folder"},
+        {"cmd": "ls -la", "does": "Lists all files with details, hidden ones too"},
+        {"cmd": "cd <folder>", "does": "Moves into that folder"},
+        {"cmd": "cd ..", "does": "Moves one folder up"},
+        {"cmd": "cd ~", "does": "Moves to your home folder"},
+        {"cmd": "cd -", "does": "Moves back to the previous folder"}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "What does cd .. do?",
+      "choices": [
+        "Moves to the home folder",
+        "Moves one folder up",
+        "Moves to the previous folder you were in",
+        "Lists hidden files"
+      ],
+      "answer": 1,
+      "explanation": "Two dots mean the parent folder. One dot means the current folder."
+    },
+    {
+      "kind": "cheatsheet",
+      "heading": "Files and folders",
+      "items": [
+        {"cmd": "mkdir -p a/b", "does": "Creates a folder and missing parent folders"},
+        {"cmd": "touch <file>", "does": "Creates an empty file"},
+        {"cmd": "cp -r <src> <dest>", "does": "Copies a file or a whole folder"},
+        {"cmd": "mv <old> <new>", "does": "Moves or renames"},
+        {"cmd": "rm <file>", "does": "Deletes a file, no recycle bin"},
+        {"cmd": "cat <file>", "does": "Prints the file content"}
+      ]
+    },
+    {
+      "kind": "mistake",
+      "heading": "Careless rm -rf",
+      "mistake": "Running rm -rf with a wrong path, a variable that is empty, or a wildcard. Deleted files do not go to the Trash.",
+      "fix": "Check the path with ls first. Use rm -ri when you are not sure, so it asks before each delete.",
+      "code": "ls ./build && rm -rf ./build"
+    },
+    {
+      "kind": "definition",
+      "heading": "Pipe",
+      "description": "A pipe (|) sends the output of one command as the input of the next command.",
+      "eli5": "One child passes a ball to the next child in a line. Each child does one thing with it.",
+      "code": "ls | wc -l"
+    },
+    {
+      "kind": "definition",
+      "heading": "Redirect",
+      "description": "A redirect sends output to a file instead of the screen. > replaces the file content, >> adds to the end.",
+      "eli5": "You speak into a recorder and not to the room. The words are saved on the tape.",
+      "code": "echo \"hello\" > notes.txt"
+    },
+    {
+      "kind": "cheatsheet",
+      "heading": "Pipes and redirects",
+      "items": [
+        {"cmd": "a | b", "does": "Sends output of a into b"},
+        {"cmd": "cmd > file", "does": "Writes output to file, replaces old content"},
+        {"cmd": "cmd >> file", "does": "Adds output to the end of file"},
+        {"cmd": "cmd 2> file", "does": "Writes only error messages to file"},
+        {"cmd": "cmd > file 2>&1", "does": "Writes output and errors to the same file"},
+        {"cmd": "cmd < file", "does": "Uses file as the input of cmd"}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "log.txt already has 10 lines. What happens after echo \"done\" > log.txt?",
+      "choices": [
+        "log.txt has only the line \"done\"",
+        "log.txt has 11 lines",
+        "The command fails because the file exists",
+        "A new file log.txt.1 is created"
+      ],
+      "answer": 0,
+      "explanation": "A single > replaces the whole file. Use >> to add a line at the end."
+    },
+    {
+      "kind": "quiz",
+      "question": "What does a && b do?",
+      "choices": [
+        "Runs a and b at the same time",
+        "Sends the output of a into b",
+        "Runs b only if a succeeds",
+        "Runs b only if a fails"
+      ],
+      "answer": 2,
+      "explanation": "&& runs the second command only when the first one ends with success. || runs it only when the first one fails."
+    },
+    {
+      "kind": "definition",
+      "heading": "grep",
+      "description": "grep searches text and prints the lines that match a pattern. It can search files or the output of another command.",
+      "eli5": "You look through a book and mark every line that has the word \"cat\".",
+      "code": "grep -rn \"TODO\" src"
+    },
+    {
+      "kind": "definition",
+      "heading": "find",
+      "description": "find searches for files and folders by name, type, size or time. It looks inside all subfolders.",
+      "eli5": "You search every room and every cupboard in the house for all the red socks.",
+      "code": "find . -name \"*.log\""
+    },
+    {
+      "kind": "cheatsheet",
+      "heading": "Search",
+      "items": [
+        {"cmd": "grep \"text\" <file>", "does": "Prints lines in the file that contain text"},
+        {"cmd": "grep -i \"text\" <file>", "does": "Same, ignores upper and lower case"},
+        {"cmd": "grep -rn \"text\" .", "does": "Searches all files below, shows line numbers"},
+        {"cmd": "grep -v \"text\" <file>", "does": "Prints lines that do not contain text"},
+        {"cmd": "find . -name \"*.ts\"", "does": "Finds files with names ending in .ts"},
+        {"cmd": "find . -type d -name src", "does": "Finds folders named src"}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "You want to find the text \"apiKey\" inside all files in the current folder and its subfolders. Which command?",
+      "choices": [
+        "find . -name \"apiKey\"",
+        "ls -la | apiKey",
+        "cat apiKey",
+        "grep -r \"apiKey\" ."
+      ],
+      "answer": 3,
+      "explanation": "grep searches inside files, and -r goes into subfolders. find -name searches file names, not file content."
+    },
+    {
+      "kind": "definition",
+      "heading": "Permissions",
+      "description": "Each file has read (r), write (w) and execute (x) permissions. They are set for three groups: owner, group and others.",
+      "eli5": "A diary has rules. You can read and write it, your sister can only read it, and guests cannot open it.",
+      "code": "ls -l script.sh"
+    },
+    {
+      "kind": "cheatsheet",
+      "heading": "Permissions",
+      "items": [
+        {"cmd": "ls -l", "does": "Shows permissions, owner and group"},
+        {"cmd": "chmod +x <file>", "does": "Makes the file runnable"},
+        {"cmd": "chmod 644 <file>", "does": "Owner reads and writes, others only read"},
+        {"cmd": "chmod 755 <file>", "does": "Owner does all, others read and run"},
+        {"cmd": "chown user:group <file>", "does": "Changes the owner and group"},
+        {"cmd": "sudo <cmd>", "does": "Runs the command as the admin user"}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "In chmod 754, what can the owner do with the file?",
+      "choices": [
+        "Read only",
+        "Read, write and execute",
+        "Read and execute",
+        "Read and write"
+      ],
+      "answer": 1,
+      "explanation": "The first digit is for the owner. 7 is 4 (read) + 2 (write) + 1 (execute)."
+    },
+    {
+      "kind": "mistake",
+      "heading": "chmod 777 to fix errors",
+      "mistake": "Running chmod -R 777 when you see \"Permission denied\". Now every user on the machine can read, change and run those files.",
+      "fix": "Give only the permission that is needed. For a script that will not run, add execute for yourself.",
+      "code": "chmod u+x script.sh"
+    },
+    {
+      "kind": "definition",
+      "heading": "Process",
+      "description": "A process is a program that is running. Each process has a number called the PID.",
+      "eli5": "A recipe in a book is a program. Cooking the recipe right now is a process.",
+      "code": "ps aux | grep node"
+    },
+    {
+      "kind": "cheatsheet",
+      "heading": "Processes",
+      "items": [
+        {"cmd": "ps aux", "does": "Lists all running processes"},
+        {"cmd": "top", "does": "Shows live CPU and memory use"},
+        {"cmd": "kill <pid>", "does": "Asks the process to stop"},
+        {"cmd": "kill -9 <pid>", "does": "Forces the process to stop at once"},
+        {"cmd": "lsof -i :3000", "does": "Shows which process uses port 3000"},
+        {"cmd": "<cmd> &", "does": "Runs the command in the background"}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "What is the difference between kill <pid> and kill -9 <pid>?",
+      "choices": [
+        "kill -9 stops 9 processes",
+        "kill -9 waits 9 seconds before stopping",
+        "kill asks the process to stop, kill -9 forces it to stop",
+        "There is no difference"
+      ],
+      "answer": 2,
+      "explanation": "Plain kill sends SIGTERM, so the process can clean up and exit. kill -9 sends SIGKILL, which the process cannot ignore."
+    },
+    {
+      "kind": "definition",
+      "heading": "Environment variable",
+      "description": "An environment variable is a named value that the shell gives to the programs it starts. PATH is one: it lists the folders where the shell looks for commands.",
+      "eli5": "It is a note on the fridge. Everyone in the house can read it and act on it.",
+      "code": "export API_URL=http://localhost:3000"
+    },
+    {
+      "kind": "quiz",
+      "question": "You run export NAME=test in one terminal window. Where can you use $NAME?",
+      "choices": [
+        "In that shell and the programs started from it",
+        "In all open terminal windows",
+        "In all windows, also after a restart",
+        "Only in the very next command"
+      ],
+      "answer": 0,
+      "explanation": "export sets the value for the current shell session and its child programs. To keep it for new sessions, add the line to ~/.zshrc or ~/.bashrc."
+    },
+    {
+      "kind": "definition",
+      "heading": "SSH",
+      "description": "SSH lets you log in to another computer and run commands there. The connection is encrypted.",
+      "eli5": "It is like a phone call to a friend's house on a private line. You tell them what to do and nobody else can listen.",
+      "code": "ssh user@192.168.1.20"
+    },
+    {
+      "kind": "definition",
+      "heading": "rsync",
+      "description": "rsync copies files between folders or between computers. It sends only the files that changed, so repeat copies are fast.",
+      "eli5": "You copy a friend's notes. Next day you copy only the new pages, not the whole notebook again.",
+      "code": "rsync -av project/ user@host:project/"
+    },
+    {
+      "kind": "mistake",
+      "heading": "rsync trailing slash",
+      "mistake": "Forgetting that the slash at the end of the source changes the result. src copies the folder itself, so you get dest/src.",
+      "fix": "Write src/ to copy only the contents of the folder into dest. Check first with --dry-run.",
+      "code": "rsync -av --dry-run src/ dest/"
+    },
+    {
+      "kind": "cheatsheet",
+      "heading": "Keyboard shortcuts",
+      "items": [
+        {"cmd": "Tab", "does": "Completes a command or file name"},
+        {"cmd": "Ctrl+C", "does": "Stops the running command"},
+        {"cmd": "Ctrl+R", "does": "Searches your command history"},
+        {"cmd": "Ctrl+A / Ctrl+E", "does": "Moves to the start / end of the line"},
+        {"cmd": "Ctrl+W", "does": "Deletes the word before the cursor"},
+        {"cmd": "Ctrl+L", "does": "Clears the screen"}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "Which key lets you search the commands you typed before?",
+      "choices": [
+        "Ctrl+C",
+        "Ctrl+L",
+        "Ctrl+A",
+        "Ctrl+R"
+      ],
+      "answer": 3,
+      "explanation": "Ctrl+R starts a history search. Type some letters and it shows the last command that matches."
+    }
+  ]
+}

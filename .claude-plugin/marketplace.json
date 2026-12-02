@@ -1,0 +1,14 @@
+{
+  "name": "anand-mods",
+  "description": "Mods for Claude Code by Anand Bhandari",
+  "owner": {
+    "name": "Anand Bhandari"
+  },
+  "plugins": [
+    {
+      "name": "ab-unvibe",
+      "source": "./ab-unvibe",
+      "description": "Learning slides in a pane while Claude works"
+    }
+  ]
+}

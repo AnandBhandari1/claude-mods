@@ -1,0 +1,413 @@
+{
+  "id": "python",
+  "title": "Python",
+  "match": [
+    "pyproject.toml",
+    "requirements.txt"
+  ],
+  "slides": [
+    {
+      "kind": "definition",
+      "heading": "Python",
+      "description": "Python is an interpreted language. Statements run from top to bottom and blocks are marked by indentation.",
+      "eli5": "You read a recipe one step at a time and do each step as you read it.",
+      "code": "python3 main.py"
+    },
+    {
+      "kind": "definition",
+      "heading": "Core types",
+      "description": "The basic types are int, float, str, bool and None. A variable can hold any type and needs no declaration.",
+      "eli5": "Different boxes for different things: one for whole numbers, one for words, one for yes or no.",
+      "code": "age = 30; name = \"Asha\"; ok = True"
+    },
+    {
+      "kind": "cheatsheet",
+      "heading": "Core types",
+      "items": [
+        {
+          "cmd": "x = 5 / y = 2.5",
+          "does": "int and float numbers"
+        },
+        {
+          "cmd": "s = \"hello\"",
+          "does": "str, text"
+        },
+        {
+          "cmd": "nums = [1, 2, 3]",
+          "does": "list, ordered, can change"
+        },
+        {
+          "cmd": "point = (1, 2)",
+          "does": "tuple, ordered, cannot change"
+        },
+        {
+          "cmd": "user = {\"name\": \"Asha\"}",
+          "does": "dict, key to value"
+        },
+        {
+          "cmd": "seen = {1, 2, 3}",
+          "does": "set, unique items only"
+        }
+      ]
+    },
+    {
+      "kind": "definition",
+      "heading": "List",
+      "description": "A list is an ordered group of items that you can change. The first item is at index 0.",
+      "eli5": "A row of numbered lockers. You can open any locker and swap what is inside.",
+      "code": "nums = [1, 2, 3]; nums.append(4)"
+    },
+    {
+      "kind": "definition",
+      "heading": "Dictionary",
+      "description": "A dict stores key and value pairs. You look up a value by its key.",
+      "eli5": "A phone book. You look up a name and get the number.",
+      "code": "user = {\"name\": \"Asha\"}; user[\"name\"]"
+    },
+    {
+      "kind": "quiz",
+      "question": "Which of these types cannot be changed after it is created?",
+      "choices": [
+        "list",
+        "dict",
+        "tuple",
+        "set"
+      ],
+      "answer": 2,
+      "explanation": "A tuple is immutable. Lists, dicts and sets can be changed."
+    },
+    {
+      "kind": "quiz",
+      "question": "What is the result of 7 // 2?",
+      "choices": [
+        "3.5",
+        "3",
+        "4",
+        "1"
+      ],
+      "answer": 1,
+      "explanation": "// is floor division, so the result is 3. The / operator gives 3.5 and % gives 1."
+    },
+    {
+      "kind": "mistake",
+      "heading": "is vs ==",
+      "mistake": "Using is to compare values, like `if name is \"Asha\"`. is checks if both are the same object, not the same value.",
+      "fix": "Use == to compare values. Use is only for None.",
+      "code": "if result is None:"
+    },
+    {
+      "kind": "definition",
+      "heading": "f-string",
+      "description": "An f-string is a string with f before the quote. Anything inside { } is replaced by its value.",
+      "eli5": "A form with blanks. Python fills each blank with the right word.",
+      "code": "print(f\"Hi {name}, you are {age}\")"
+    },
+    {
+      "kind": "cheatsheet",
+      "heading": "f-string formats",
+      "items": [
+        {
+          "cmd": "f\"{price:.2f}\"",
+          "does": "Two decimal places: 3.14"
+        },
+        {
+          "cmd": "f\"{n:,}\"",
+          "does": "Thousands separator: 1,000,000"
+        },
+        {
+          "cmd": "f\"{x=}\"",
+          "does": "Shows name and value: x=5"
+        },
+        {
+          "cmd": "f\"{name!r}\"",
+          "does": "Shows the repr, with quotes"
+        },
+        {
+          "cmd": "f\"{n:>5}\"",
+          "does": "Right-aligned in 5 characters"
+        },
+        {
+          "cmd": "f\"{ratio:.0%}\"",
+          "does": "As a percentage: 25%"
+        }
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "name = \"Asha\". What does print(f\"Hi {name}\") show?",
+      "choices": [
+        "Hi Asha",
+        "Hi {name}",
+        "Hi name",
+        "An error"
+      ],
+      "answer": 0,
+      "explanation": "The f prefix makes Python replace {name} with the value of name."
+    },
+    {
+      "kind": "definition",
+      "heading": "Comprehension",
+      "description": "A comprehension builds a list, dict or set from a loop written in one line.",
+      "eli5": "You tell a helper: take every apple from the basket and wash it. You get a new basket of clean apples.",
+      "code": "squares = [x * x for x in range(5)]"
+    },
+    {
+      "kind": "cheatsheet",
+      "heading": "Comprehensions",
+      "items": [
+        {
+          "cmd": "[x * 2 for x in nums]",
+          "does": "New list, each item doubled"
+        },
+        {
+          "cmd": "[x for x in nums if x > 0]",
+          "does": "Keeps only items above 0"
+        },
+        {
+          "cmd": "{k: len(k) for k in words}",
+          "does": "Builds a dict"
+        },
+        {
+          "cmd": "{x % 3 for x in nums}",
+          "does": "Builds a set"
+        },
+        {
+          "cmd": "sum(x * x for x in nums)",
+          "does": "Generator, makes no list in memory"
+        }
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "What is [x * 2 for x in range(3)]?",
+      "choices": [
+        "[2, 4, 6]",
+        "[0, 1, 2]",
+        "[1, 2, 3]",
+        "[0, 2, 4]"
+      ],
+      "answer": 3,
+      "explanation": "range(3) gives 0, 1, 2. Each one is doubled, so the list is [0, 2, 4]."
+    },
+    {
+      "kind": "definition",
+      "heading": "Function",
+      "description": "A function is a named block of code made with def. It takes arguments and gives back a value with return.",
+      "eli5": "A juice machine. You put fruit in, press the button and get juice out.",
+      "code": "def add(a, b=0): return a + b"
+    },
+    {
+      "kind": "mistake",
+      "heading": "Mutable default",
+      "mistake": "Writing `def add(x, items=[])`. The default list is created once and shared by every call.",
+      "fix": "Use None as the default. Create the new list inside the function.",
+      "code": "def add(x, items=None):"
+    },
+    {
+      "kind": "quiz",
+      "question": "What does a function return when it has no return statement?",
+      "choices": [
+        "0",
+        "None",
+        "An empty string",
+        "It raises an error"
+      ],
+      "answer": 1,
+      "explanation": "Every Python function returns a value. Without return, that value is None."
+    },
+    {
+      "kind": "definition",
+      "heading": "Virtual environment",
+      "description": "A venv is a folder with its own Python and its own packages. Each project gets its own venv.",
+      "eli5": "Each child has a separate toy box. Toys from one box do not get mixed with another.",
+      "code": "python3 -m venv .venv"
+    },
+    {
+      "kind": "definition",
+      "heading": "pip",
+      "description": "pip is the standard package installer for Python. It downloads packages from PyPI.",
+      "eli5": "A shop helper. You say the name of a tool and the helper brings it to you.",
+      "code": "pip install requests"
+    },
+    {
+      "kind": "definition",
+      "heading": "uv",
+      "description": "uv is a fast tool that manages packages, venvs and Python versions. It reads pyproject.toml.",
+      "eli5": "One helper who does the jobs of many helpers, and does them quickly.",
+      "code": "uv add requests"
+    },
+    {
+      "kind": "cheatsheet",
+      "heading": "venv and pip",
+      "items": [
+        {
+          "cmd": "python3 -m venv .venv",
+          "does": "Creates a venv in .venv"
+        },
+        {
+          "cmd": "source .venv/bin/activate",
+          "does": "Turns it on (macOS, Linux)"
+        },
+        {
+          "cmd": ".venv\\Scripts\\activate",
+          "does": "Turns it on (Windows)"
+        },
+        {
+          "cmd": "pip install -r requirements.txt",
+          "does": "Installs all listed packages"
+        },
+        {
+          "cmd": "pip freeze > requirements.txt",
+          "does": "Saves installed packages to a file"
+        },
+        {
+          "cmd": "deactivate",
+          "does": "Turns the venv off"
+        }
+      ]
+    },
+    {
+      "kind": "cheatsheet",
+      "heading": "uv",
+      "items": [
+        {
+          "cmd": "uv init",
+          "does": "Creates a project with pyproject.toml"
+        },
+        {
+          "cmd": "uv add requests",
+          "does": "Adds and installs a package"
+        },
+        {
+          "cmd": "uv sync",
+          "does": "Installs everything in the lock file"
+        },
+        {
+          "cmd": "uv run main.py",
+          "does": "Runs a script in the project venv"
+        },
+        {
+          "cmd": "uv venv",
+          "does": "Creates a .venv folder"
+        },
+        {
+          "cmd": "uv pip install -r requirements.txt",
+          "does": "pip-style install, faster"
+        }
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "Why use a virtual environment?",
+      "choices": [
+        "To keep each project's packages separate",
+        "To make Python run faster",
+        "To hide the source code",
+        "To check types"
+      ],
+      "answer": 0,
+      "explanation": "Two projects can need different versions of one package. A venv keeps them apart."
+    },
+    {
+      "kind": "definition",
+      "heading": "Exception",
+      "description": "An exception is an error raised while the program runs. If nothing catches it, the program stops.",
+      "eli5": "You drop a glass. Someone must catch it or clean up, or the game stops.",
+      "code": "int(\"abc\")  # raises ValueError"
+    },
+    {
+      "kind": "cheatsheet",
+      "heading": "Exceptions",
+      "items": [
+        {
+          "cmd": "try:",
+          "does": "Code that may fail"
+        },
+        {
+          "cmd": "except ValueError as e:",
+          "does": "Runs when that error happens"
+        },
+        {
+          "cmd": "else:",
+          "does": "Runs when there was no error"
+        },
+        {
+          "cmd": "finally:",
+          "does": "Always runs, error or not"
+        },
+        {
+          "cmd": "raise ValueError(\"bad input\")",
+          "does": "Raises an error yourself"
+        }
+      ]
+    },
+    {
+      "kind": "mistake",
+      "heading": "Bare except",
+      "mistake": "Writing `except:` with no error type. It catches everything, even Ctrl+C, and hides real bugs.",
+      "fix": "Catch only the errors you expect and can handle.",
+      "code": "except ValueError as e:"
+    },
+    {
+      "kind": "quiz",
+      "question": "When does a finally block run?",
+      "choices": [
+        "Only when there is an error",
+        "Only when there is no error",
+        "Always",
+        "Only after a return"
+      ],
+      "answer": 2,
+      "explanation": "finally runs in every case. It is used for cleanup such as closing a file."
+    },
+    {
+      "kind": "definition",
+      "heading": "Type hint",
+      "description": "A type hint says which type a variable or argument should be. Python does not check hints at run time.",
+      "eli5": "A label on a box that says \"shoes\". The label helps people, but the box does not stop you from adding a hat.",
+      "code": "def greet(name: str) -> str:"
+    },
+    {
+      "kind": "cheatsheet",
+      "heading": "Typing",
+      "items": [
+        {
+          "cmd": "count: int = 0",
+          "does": "Variable with a type"
+        },
+        {
+          "cmd": "def f(a: int) -> str:",
+          "does": "Argument type and return type"
+        },
+        {
+          "cmd": "names: list[str]",
+          "does": "A list of strings"
+        },
+        {
+          "cmd": "ages: dict[str, int]",
+          "does": "Dict with str keys and int values"
+        },
+        {
+          "cmd": "x: str | None",
+          "does": "A str or None (Python 3.10+)"
+        },
+        {
+          "cmd": "mypy app.py",
+          "does": "Checks hints, if mypy is installed"
+        }
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "A parameter is hinted as int. You pass a str. What does Python do when the code runs?",
+      "choices": [
+        "Raises TypeError at the call",
+        "Converts the str to int",
+        "Refuses to start the program",
+        "Nothing. Hints are not checked at run time"
+      ],
+      "answer": 3,
+      "explanation": "Hints are for people and tools like mypy. Python itself ignores them at run time."
+    }
+  ]
+}

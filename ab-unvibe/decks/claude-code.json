@@ -1,0 +1,291 @@
+{
+  "id": "claude-code",
+  "title": "Claude Code",
+  "match": [],
+  "slides": [
+    {
+      "kind": "definition",
+      "heading": "Claude Code",
+      "description": "Claude Code is an AI coding tool that you run in your terminal. It can read your files, edit code and run commands after you allow it.",
+      "eli5": "It is like a helper who sits at your desk. You tell the helper what you want, and the helper does the typing.",
+      "code": "claude"
+    },
+    {
+      "kind": "cheatsheet",
+      "heading": "Starting Claude Code",
+      "items": [
+        { "cmd": "claude", "does": "Starts an interactive session" },
+        { "cmd": "claude \"explain this project\"", "does": "Starts a session with a first prompt" },
+        { "cmd": "claude -p \"query\"", "does": "Prints the answer and exits" },
+        { "cmd": "claude -c", "does": "Continues the most recent conversation in this folder" },
+        { "cmd": "claude -r \"<session>\"", "does": "Resumes a session by ID or name" },
+        { "cmd": "claude update", "does": "Updates to the latest version" }
+      ]
+    },
+    {
+      "kind": "definition",
+      "heading": "CLAUDE.md",
+      "description": "CLAUDE.md is a file where you write instructions for Claude. Claude Code loads it into every session, so you do not repeat the same rules.",
+      "eli5": "It is like a note on the fridge for a new house helper. The helper reads it every morning before starting work.",
+      "code": "./CLAUDE.md"
+    },
+    {
+      "kind": "cheatsheet",
+      "heading": "Where instructions live",
+      "items": [
+        { "cmd": "~/.claude/CLAUDE.md", "does": "Your personal rules for all projects" },
+        { "cmd": "./CLAUDE.md or ./.claude/CLAUDE.md", "does": "Project rules, shared with the team in git" },
+        { "cmd": "./CLAUDE.local.md", "does": "Your private rules for this project. Add it to .gitignore" },
+        { "cmd": ".claude/rules/*.md", "does": "Rules split into topic files" },
+        { "cmd": "@path/to/file", "does": "Inside CLAUDE.md, imports another file" }
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "Which command creates a starting CLAUDE.md for your project?",
+      "choices": [
+        "/init",
+        "/memory",
+        "/config",
+        "/compact"
+      ],
+      "answer": 0,
+      "explanation": "/init makes Claude study the codebase and write a CLAUDE.md. If one already exists, it suggests improvements."
+    },
+    {
+      "kind": "definition",
+      "heading": "Auto memory",
+      "description": "Auto memory is notes that Claude writes by itself from your corrections and preferences. The notes are saved per project and loaded in later sessions.",
+      "eli5": "A waiter writes in a small notebook that you like less sugar. Next time, the waiter reads the notebook first.",
+      "code": "~/.claude/projects/<project>/memory/MEMORY.md"
+    },
+    {
+      "kind": "mistake",
+      "heading": "Very long CLAUDE.md",
+      "mistake": "People put every rule and every detail in one big CLAUDE.md. Long files use more context and Claude follows them less well.",
+      "fix": "Keep each CLAUDE.md under about 200 lines. Move rules for one part of the code into .claude/rules/ files.",
+      "code": ".claude/rules/testing.md"
+    },
+    {
+      "kind": "definition",
+      "heading": "settings.json",
+      "description": "settings.json holds Claude Code settings such as permissions, hooks, environment variables and the model. There is one for you, one for the project and one local file.",
+      "eli5": "It is like the settings screen of a phone, but written as a file. One file for all your phones, one for only this phone.",
+      "code": "~/.claude/settings.json"
+    },
+    {
+      "kind": "mistake",
+      "heading": "Comments in settings.json",
+      "mistake": "People add a // comment or leave a trailing comma in settings.json. The file is strict JSON, so this is a syntax error and Claude Code reports a Settings Error.",
+      "fix": "Keep the file as plain valid JSON. Run /status to confirm that the file loaded.",
+      "code": "/status"
+    },
+    {
+      "kind": "quiz",
+      "question": "The same key is set in .claude/settings.json and .claude/settings.local.json. Which value is used?",
+      "choices": [
+        "The one in .claude/settings.json",
+        "The one in .claude/settings.local.json",
+        "The one in ~/.claude/settings.json",
+        "Claude Code shows an error"
+      ],
+      "answer": 1,
+      "explanation": "Project local settings are above shared project settings. Only managed settings and the --settings flag are higher."
+    },
+    {
+      "kind": "definition",
+      "heading": "Permissions",
+      "description": "Permission rules say what Claude may do without asking. You write them in settings.json under permissions, in the allow, ask and deny lists.",
+      "eli5": "A child may take fruit without asking, must ask before taking sweets, and must never touch the stove.",
+      "code": "\"allow\": [\"Bash(npm run test *)\"], \"deny\": [\"Read(./.env)\"]"
+    },
+    {
+      "kind": "definition",
+      "heading": "Permission modes",
+      "description": "A permission mode sets how much Claude can do before it stops and asks you. You can change the mode during a session.",
+      "eli5": "A new driver first drives only with you watching. Later you let the driver go alone on small roads.",
+      "code": "claude --permission-mode acceptEdits"
+    },
+    {
+      "kind": "cheatsheet",
+      "heading": "Permission modes",
+      "items": [
+        { "cmd": "default", "does": "Reads files freely. Asks before edits and commands" },
+        { "cmd": "acceptEdits", "does": "Also allows file edits and common file commands like mkdir and mv" },
+        { "cmd": "plan", "does": "Researches and writes a plan. Does not edit your source" },
+        { "cmd": "auto", "does": "Allows everything, with background safety checks" },
+        { "cmd": "dontAsk", "does": "Anything that would ask is denied" },
+        { "cmd": "bypassPermissions", "does": "Allows everything with no prompts. Use with care" }
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "Which key cycles through the permission modes in the terminal?",
+      "choices": [
+        "Ctrl+R",
+        "Esc",
+        "Shift+Tab",
+        "Ctrl+O"
+      ],
+      "answer": 2,
+      "explanation": "Shift+Tab cycles default, acceptEdits and plan. Other modes appear in the cycle only where they are available."
+    },
+    {
+      "kind": "definition",
+      "heading": "Plan mode",
+      "description": "In plan mode, Claude reads files and explores, then writes a plan. It does not edit your source until you approve the plan.",
+      "eli5": "A builder first shows you a drawing of the house. Building starts only after you say yes.",
+      "code": "/plan fix the auth bug"
+    },
+    {
+      "kind": "quiz",
+      "question": "How do you start Claude Code directly in plan mode?",
+      "choices": [
+        "claude -p plan",
+        "claude --plan-only",
+        "claude -c plan",
+        "claude --permission-mode plan"
+      ],
+      "answer": 3,
+      "explanation": "The --permission-mode flag sets the starting mode. Inside a session you can also press Shift+Tab or type /plan."
+    },
+    {
+      "kind": "definition",
+      "heading": "Skills",
+      "description": "A skill is a folder with a SKILL.md file that holds instructions for one kind of task. You run it with /skill-name, or Claude loads it when its description fits the task.",
+      "eli5": "A recipe card in a kitchen drawer. The cook takes out the card only when making that dish.",
+      "code": "~/.claude/skills/<skill-name>/SKILL.md"
+    },
+    {
+      "kind": "definition",
+      "heading": "Slash commands",
+      "description": "A slash command starts with / and controls Claude Code from inside a session. Type / to see the list. It works only at the start of your message.",
+      "eli5": "Like buttons on a TV remote. Each button does one fixed thing, such as volume or channel.",
+      "code": "/help"
+    },
+    {
+      "kind": "cheatsheet",
+      "heading": "Useful slash commands",
+      "items": [
+        { "cmd": "/clear", "does": "Starts a new conversation with empty context" },
+        { "cmd": "/compact", "does": "Frees context by summarizing the conversation so far" },
+        { "cmd": "/context", "does": "Shows how the context is being used" },
+        { "cmd": "/usage", "does": "Shows session cost and plan usage limits" },
+        { "cmd": "/memory", "does": "Edits CLAUDE.md files and auto memory settings" },
+        { "cmd": "/rewind", "does": "Goes back to an earlier point in conversation or code" }
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "You want to free context but continue the same conversation. Which command do you use?",
+      "choices": [
+        "/compact",
+        "/clear",
+        "/init",
+        "/status"
+      ],
+      "answer": 0,
+      "explanation": "/compact summarizes the conversation and keeps it going. /clear starts a new conversation with empty context."
+    },
+    {
+      "kind": "definition",
+      "heading": "Hooks",
+      "description": "A hook is your own command that Claude Code runs at a fixed point, such as before a tool call. Claude Code runs it, not the model, so it runs every time.",
+      "eli5": "A door bell that rings every time the door opens. Nobody has to remember to ring it.",
+      "code": "\"hooks\": { \"PreToolUse\": [{ \"matcher\": \"Bash\", \"hooks\": [{ \"type\": \"command\", \"command\": \"./check.sh\" }] }] }"
+    },
+    {
+      "kind": "cheatsheet",
+      "heading": "Common hook events",
+      "items": [
+        { "cmd": "SessionStart", "does": "Runs when a session starts" },
+        { "cmd": "UserPromptSubmit", "does": "Runs when you send a prompt. Can block it" },
+        { "cmd": "PreToolUse", "does": "Runs before a tool call. Can block it" },
+        { "cmd": "PostToolUse", "does": "Runs after a tool call. Cannot block it" },
+        { "cmd": "Stop", "does": "Runs when Claude is about to stop. Can make it continue" },
+        { "cmd": "SessionEnd", "does": "Runs when a session ends" }
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "A PreToolUse hook exits with code 2. What happens?",
+      "choices": [
+        "The tool call runs as normal",
+        "The tool call is blocked and stderr is given as the reason",
+        "Claude Code closes",
+        "The hook runs again"
+      ],
+      "answer": 1,
+      "explanation": "Exit code 2 is a blocking error. Other non-zero exit codes are non-blocking, and the action continues."
+    },
+    {
+      "kind": "mistake",
+      "heading": "Blocking in PostToolUse",
+      "mistake": "People try to stop a dangerous command with a PostToolUse hook. That hook runs after the tool, so the command has already run.",
+      "fix": "Use a PreToolUse hook with a matcher for the tool, and exit with code 2 to block.",
+      "code": "\"matcher\": \"Bash\""
+    },
+    {
+      "kind": "definition",
+      "heading": "Subagents",
+      "description": "A subagent is a helper AI for one kind of task. It works in its own context window and returns only a summary to the main conversation.",
+      "eli5": "You send a friend to the library. The friend reads many books and comes back with one page of notes.",
+      "code": ".claude/agents/code-reviewer.md"
+    },
+    {
+      "kind": "definition",
+      "heading": "MCP servers",
+      "description": "MCP means Model Context Protocol. An MCP server connects Claude Code to outside tools and data, such as Notion or a database.",
+      "eli5": "It is like adding a new plug point to the wall. Now you can connect one more machine.",
+      "code": "claude mcp add --transport http notion https://mcp.notion.com/mcp"
+    },
+    {
+      "kind": "cheatsheet",
+      "heading": "MCP commands",
+      "items": [
+        { "cmd": "claude mcp add --transport http <name> <url>", "does": "Adds a remote HTTP server" },
+        { "cmd": "claude mcp add <name> -- <command> [args...]", "does": "Adds a local stdio server" },
+        { "cmd": "claude mcp list", "does": "Lists all configured servers" },
+        { "cmd": "claude mcp get <name>", "does": "Shows details of one server" },
+        { "cmd": "claude mcp remove <name>", "does": "Removes a server" },
+        { "cmd": "/mcp", "does": "Inside a session: shows server status and handles login" }
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "You add an MCP server with --scope project. Where is it saved?",
+      "choices": [
+        "~/.claude.json",
+        "~/.claude/settings.json",
+        ".mcp.json in the project root",
+        "CLAUDE.md"
+      ],
+      "answer": 2,
+      "explanation": "Project scope is saved in .mcp.json so the team gets it through git. Local and user scope are saved in ~/.claude.json."
+    },
+    {
+      "kind": "cheatsheet",
+      "heading": "Useful shortcuts",
+      "items": [
+        { "cmd": "Esc", "does": "Stops Claude in the middle of a turn. Work done so far is kept" },
+        { "cmd": "Esc + Esc", "does": "Clears typed text. With empty input, opens the rewind menu" },
+        { "cmd": "Shift+Tab", "does": "Cycles the permission modes" },
+        { "cmd": "Ctrl+O", "does": "Opens the transcript viewer with tool details" },
+        { "cmd": "! at start", "does": "Shell mode. Runs your command directly" },
+        { "cmd": "@", "does": "Mentions a file path with autocomplete" }
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "Where do you put a subagent file so the whole team gets it?",
+      "choices": [
+        "~/.claude/agents/",
+        ".claude/skills/",
+        ".mcp.json",
+        ".claude/agents/"
+      ],
+      "answer": 3,
+      "explanation": "Project subagents live in .claude/agents/ and can be committed to git. ~/.claude/agents/ is only for you."
+    }
+  ]
+}

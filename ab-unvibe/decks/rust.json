@@ -1,0 +1,249 @@
+{
+  "id": "rust",
+  "title": "Rust",
+  "match": ["Cargo.toml"],
+  "slides": [
+    {
+      "kind": "definition",
+      "heading": "Rust",
+      "description": "Rust is a compiled language. It is fast and it checks memory safety at compile time, with no garbage collector.",
+      "eli5": "A strict teacher checks your homework before you hand it in. Most mistakes are caught before the program runs.",
+      "code": "fn main() { println!(\"Hello\"); }"
+    },
+    {
+      "kind": "definition",
+      "heading": "Cargo",
+      "description": "Cargo is the build tool and package manager of Rust. Cargo.toml lists the project name and its dependencies.",
+      "eli5": "Cargo is like a helper who fetches the parts you need and builds the toy for you.",
+      "code": "cargo new my_app"
+    },
+    {
+      "kind": "cheatsheet",
+      "heading": "Cargo basics",
+      "items": [
+        {"cmd": "cargo new my_app", "does": "Creates a new project folder"},
+        {"cmd": "cargo build", "does": "Compiles the project (debug build)"},
+        {"cmd": "cargo run", "does": "Builds and runs the program"},
+        {"cmd": "cargo check", "does": "Checks for errors, makes no binary"},
+        {"cmd": "cargo test", "does": "Runs the tests"},
+        {"cmd": "cargo build --release", "does": "Builds a fast, optimised binary"}
+      ]
+    },
+    {
+      "kind": "definition",
+      "heading": "let and mut",
+      "description": "let creates a variable. Variables cannot be changed by default. Add mut to allow changes.",
+      "eli5": "A normal box is glued shut after you put a toy in. A mut box has a lid you can open again.",
+      "code": "let mut count = 0; count += 1;"
+    },
+    {
+      "kind": "quiz",
+      "question": "What does `let mut x = 5;` allow?",
+      "choices": ["Using x in another file", "Changing x later", "Making x a global", "Skipping the type check"],
+      "answer": 1,
+      "explanation": "Variables are immutable by default. mut lets you assign a new value to x."
+    },
+    {
+      "kind": "definition",
+      "heading": "Ownership",
+      "description": "Every value has exactly one owner. When the owner goes out of scope, Rust frees the value.",
+      "eli5": "One child owns one toy. When that child goes home, the toy is put away.",
+      "code": "let s = String::from(\"hi\");"
+    },
+    {
+      "kind": "definition",
+      "heading": "Move",
+      "description": "Assigning or passing a value like a String moves it to a new owner. The old variable cannot be used after that.",
+      "eli5": "You give your toy to a friend. Now your friend has it and you do not.",
+      "code": "let b = a; // a is no longer usable"
+    },
+    {
+      "kind": "quiz",
+      "question": "After `let a = String::from(\"hi\"); let b = a;` who owns the text?",
+      "choices": ["a", "Both a and b", "b", "Nobody"],
+      "answer": 2,
+      "explanation": "The String moved from a to b. Using a after this is a compile error."
+    },
+    {
+      "kind": "mistake",
+      "heading": "Use after move",
+      "mistake": "Using a variable after its value was moved to another variable or function.",
+      "fix": "Pass a reference with & so the value is only borrowed. Or call .clone() if you really need a copy.",
+      "code": "print_it(&name);"
+    },
+    {
+      "kind": "definition",
+      "heading": "Borrowing",
+      "description": "A reference (&T) lets code read a value without taking ownership. The owner keeps the value.",
+      "eli5": "A friend looks at your toy but does not take it home.",
+      "code": "let len = get_len(&s);"
+    },
+    {
+      "kind": "definition",
+      "heading": "Mutable borrow",
+      "description": "A mutable reference (&mut T) lets code change a value it does not own. Only one can be active at a time.",
+      "eli5": "Only one child at a time may paint your toy. Others must wait.",
+      "code": "fn add(v: &mut Vec<i32>) { v.push(1); }"
+    },
+    {
+      "kind": "cheatsheet",
+      "heading": "Borrowing rules",
+      "items": [
+        {"cmd": "&x", "does": "Shared borrow, read only"},
+        {"cmd": "&mut x", "does": "Mutable borrow, can change x"},
+        {"cmd": "many &x", "does": "Allowed at the same time"},
+        {"cmd": "one &mut x", "does": "Allowed only when no other borrow is active"},
+        {"cmd": "*r = 5;", "does": "Writes through a mutable reference"}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "How many mutable borrows (&mut) of one value can be active at the same time?",
+      "choices": ["One", "Two", "Any number", "Zero"],
+      "answer": 0,
+      "explanation": "Rust allows one &mut, or many &, but not both together. This prevents data races."
+    },
+    {
+      "kind": "definition",
+      "heading": "Lifetime",
+      "description": "A lifetime is how long a reference is valid. The compiler checks that a reference never lives longer than its value.",
+      "eli5": "A library card works only while the library is open. You cannot use it after the library closes.",
+      "code": "fn first<'a>(s: &'a str) -> &'a str { s }"
+    },
+    {
+      "kind": "cheatsheet",
+      "heading": "Lifetimes",
+      "items": [
+        {"cmd": "&'a str", "does": "A reference with the lifetime named 'a"},
+        {"cmd": "fn f<'a>(x: &'a str) -> &'a str", "does": "Result is valid as long as x"},
+        {"cmd": "struct S<'a> { name: &'a str }", "does": "Struct that holds a reference"},
+        {"cmd": "&'static str", "does": "Valid for the whole program"},
+        {"cmd": "fn f(x: &str) -> &str", "does": "Compiler fills in the lifetime itself"}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "What does a lifetime like 'a tell the compiler?",
+      "choices": ["How fast the code runs", "How much memory a value needs", "Which thread owns a value", "How long a reference is valid"],
+      "answer": 3,
+      "explanation": "Lifetimes describe how long references are valid. They do not change how the program runs."
+    },
+    {
+      "kind": "definition",
+      "heading": "Option",
+      "description": "Option<T> means a value may be missing. It is either Some(value) or None. Rust has no null.",
+      "eli5": "A lunch box may have a sandwich or be empty. You must open it and look first.",
+      "code": "let first: Option<&i32> = list.first();"
+    },
+    {
+      "kind": "definition",
+      "heading": "Result",
+      "description": "Result<T, E> is for work that can fail. It is either Ok(value) or Err(error).",
+      "eli5": "You ask for a book. You get the book, or a note that says why you cannot have it.",
+      "code": "let n: Result<i32, _> = \"42\".parse::<i32>();"
+    },
+    {
+      "kind": "cheatsheet",
+      "heading": "Option and Result",
+      "items": [
+        {"cmd": "Some(5) / None", "does": "The two forms of Option"},
+        {"cmd": "Ok(v) / Err(e)", "does": "The two forms of Result"},
+        {"cmd": "value?", "does": "Gives the inner value, or returns the error early"},
+        {"cmd": "x.unwrap_or(0)", "does": "Inner value, or 0 if missing"},
+        {"cmd": "x.expect(\"msg\")", "does": "Inner value, or panic with msg"},
+        {"cmd": "x.is_some() / x.is_ok()", "does": "Checks which form it is"}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "What does `?` do after a Result?",
+      "choices": ["Panics if it is Err", "Returns the Err early, or gives the Ok value", "Ignores the error", "Prints the error and continues"],
+      "answer": 1,
+      "explanation": "? unwraps Ok. On Err it returns that error from the current function."
+    },
+    {
+      "kind": "mistake",
+      "heading": "unwrap everywhere",
+      "mistake": "Calling .unwrap() on every Option and Result. The program panics when the value is None or Err.",
+      "fix": "Handle the failure with match, if let, ? or unwrap_or. Keep unwrap for tests and quick experiments.",
+      "code": "let n = text.parse::<i32>()?;"
+    },
+    {
+      "kind": "definition",
+      "heading": "match",
+      "description": "match compares a value with patterns and runs the first arm that fits. All cases must be covered.",
+      "eli5": "A sorting toy: each shape goes into the hole that fits it. Every shape must have a hole.",
+      "code": "match n { 0 => \"zero\", _ => \"other\" }"
+    },
+    {
+      "kind": "cheatsheet",
+      "heading": "Pattern matching",
+      "items": [
+        {"cmd": "_ => ...", "does": "Matches anything left over"},
+        {"cmd": "1 | 2 => ...", "does": "Matches 1 or 2"},
+        {"cmd": "1..=5 => ...", "does": "Matches 1 to 5, both included"},
+        {"cmd": "Some(n) if n > 0 => ...", "does": "Pattern with an extra condition"},
+        {"cmd": "if let Some(v) = x { }", "does": "Runs only when x is Some"},
+        {"cmd": "while let Some(v) = stack.pop() { }", "does": "Loops while the pattern matches"}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "What must every match expression do?",
+      "choices": ["Have exactly two arms", "Return a number", "Cover every possible case", "Work only on integers"],
+      "answer": 2,
+      "explanation": "match must be exhaustive. Use _ to cover the cases you do not list."
+    },
+    {
+      "kind": "definition",
+      "heading": "Trait",
+      "description": "A trait is a set of methods that a type can implement. It lets different types share the same behaviour.",
+      "eli5": "A badge that says \"can swim\". Any animal with the badge can be asked to swim.",
+      "code": "trait Speak { fn speak(&self) -> String; }"
+    },
+    {
+      "kind": "cheatsheet",
+      "heading": "Traits",
+      "items": [
+        {"cmd": "trait Speak { fn speak(&self); }", "does": "Defines a trait"},
+        {"cmd": "impl Speak for Dog { ... }", "does": "Implements the trait for Dog"},
+        {"cmd": "#[derive(Debug, Clone)]", "does": "Auto-implements common traits"},
+        {"cmd": "fn f(x: &impl Speak)", "does": "Accepts any type that has Speak"},
+        {"cmd": "fn f<T: Speak>(x: T)", "does": "Generic with a trait bound"},
+        {"cmd": "Box<dyn Speak>", "does": "Trait object, type chosen at run time"}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "What is a trait?",
+      "choices": ["A set of methods a type can implement", "A kind of loop", "A package from crates.io", "A memory address"],
+      "answer": 0,
+      "explanation": "A trait defines shared behaviour. Types implement it with impl Trait for Type."
+    },
+    {
+      "kind": "mistake",
+      "heading": "Reference to a local",
+      "mistake": "Returning a reference to a value created inside the function. The value is freed when the function ends.",
+      "fix": "Return the owned value itself, for example String in place of &str.",
+      "code": "fn make() -> String { String::from(\"hi\") }"
+    },
+    {
+      "kind": "cheatsheet",
+      "heading": "More Cargo",
+      "items": [
+        {"cmd": "cargo add serde", "does": "Adds a dependency to Cargo.toml"},
+        {"cmd": "cargo fmt", "does": "Formats the code"},
+        {"cmd": "cargo clippy", "does": "Shows lint warnings and tips"},
+        {"cmd": "cargo doc --open", "does": "Builds the docs and opens them"},
+        {"cmd": "cargo update", "does": "Updates versions in Cargo.lock"}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "Which command checks for errors quickly without making a binary?",
+      "choices": ["cargo run", "cargo build --release", "cargo new", "cargo check"],
+      "answer": 3,
+      "explanation": "cargo check stops before code generation, so it is faster than cargo build."
+    }
+  ]
+}

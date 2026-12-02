@@ -1,0 +1,8 @@
+{
+  "name": "ab-unvibe",
+  "version": "0.1.0",
+  "description": "Learning slides in a pane while Claude works",
+  "author": { "name": "Anand Bhandari" },
+  "license": "MIT",
+  "types": "./types/index.d.ts"
+}

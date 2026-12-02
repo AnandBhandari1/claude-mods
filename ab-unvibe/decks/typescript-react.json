@@ -1,0 +1,409 @@
+{
+  "id": "typescript-react",
+  "title": "TypeScript and React",
+  "match": [
+    "tsconfig.json",
+    "package.json"
+  ],
+  "slides": [
+    {
+      "kind": "definition",
+      "heading": "Type annotation",
+      "description": "A type annotation tells TypeScript what kind of value a variable or parameter holds. TypeScript shows an error if you give it a different kind.",
+      "eli5": "It is like a label on a lunch box that says \"rice only\". If you try to put soup in it, someone stops you.",
+      "code": "const age: number = 30;"
+    },
+    {
+      "kind": "definition",
+      "heading": "Type alias and interface",
+      "description": "Both give a name to the shape of an object. Use type or interface to say which fields an object must have.",
+      "eli5": "It is like a form with fixed boxes: name, age, phone. Every filled form must have the same boxes.",
+      "code": "type User = { name: string; age: number };"
+    },
+    {
+      "kind": "cheatsheet",
+      "heading": "Basic types",
+      "items": [
+        {
+          "cmd": "string, number, boolean",
+          "does": "Text, numbers, true or false"
+        },
+        {
+          "cmd": "string[]",
+          "does": "An array where every item is a string"
+        },
+        {
+          "cmd": "{ id: number; name?: string }",
+          "does": "Object type. The ? makes name optional"
+        },
+        {
+          "cmd": "(a: number) => string",
+          "does": "Function that takes a number and returns a string"
+        },
+        {
+          "cmd": "unknown",
+          "does": "Any value, but you must check it before use"
+        },
+        {
+          "cmd": "void",
+          "does": "Function returns nothing useful"
+        }
+      ]
+    },
+    {
+      "kind": "definition",
+      "heading": "Union type",
+      "description": "A union type means the value can be one of several types. You write it with the | sign.",
+      "eli5": "A parking spot that takes a car or a bike. It takes either one, but nothing else.",
+      "code": "let id: string | number;"
+    },
+    {
+      "kind": "quiz",
+      "question": "What does the type \"ok\" | \"error\" allow?",
+      "choices": [
+        "Only the exact text \"ok\" or the exact text \"error\"",
+        "Any string",
+        "A boolean",
+        "An object with ok and error fields"
+      ],
+      "answer": 0,
+      "explanation": "This is a union of two literal types. Only these two exact strings are allowed."
+    },
+    {
+      "kind": "definition",
+      "heading": "Narrowing",
+      "description": "Narrowing means checking a value so TypeScript knows its exact type inside that block. After the check, you can safely use that type.",
+      "eli5": "You get a closed box that holds a toy or a book. You open it and look. Now you know what to do with it.",
+      "code": "if (typeof id === \"string\") id.toUpperCase();"
+    },
+    {
+      "kind": "cheatsheet",
+      "heading": "Ways to narrow",
+      "items": [
+        {
+          "cmd": "typeof x === \"string\"",
+          "does": "Checks primitive types like string or number"
+        },
+        {
+          "cmd": "\"email\" in user",
+          "does": "Checks that the object has this field"
+        },
+        {
+          "cmd": "x instanceof Date",
+          "does": "Checks that x was made from this class"
+        },
+        {
+          "cmd": "Array.isArray(x)",
+          "does": "Checks that x is an array"
+        },
+        {
+          "cmd": "if (x !== null)",
+          "does": "Removes null from the type"
+        },
+        {
+          "cmd": "switch (shape.kind)",
+          "does": "Picks one member of a union by its tag field"
+        }
+      ]
+    },
+    {
+      "kind": "mistake",
+      "heading": "Using any everywhere",
+      "mistake": "People write any to make an error go away. This turns off all type checks for that value, so bugs are found only when the app runs.",
+      "fix": "Use unknown and narrow it, or write the real type.",
+      "code": "const data: unknown = JSON.parse(text);"
+    },
+    {
+      "kind": "definition",
+      "heading": "Generics",
+      "description": "A generic is a type with a blank that is filled in later. One function or type can then work with many types and stay type-safe.",
+      "eli5": "A box factory that makes a box for whatever you bring. Bring shoes, you get a shoe box. Bring a hat, you get a hat box.",
+      "code": "const first = <T,>(items: T[]): T => items[0];"
+    },
+    {
+      "kind": "quiz",
+      "question": "const wrap = <T>(v: T): T[] => [v]. What is the type of wrap(5)?",
+      "choices": [
+        "any[]",
+        "number[]",
+        "number",
+        "T[]"
+      ],
+      "answer": 1,
+      "explanation": "TypeScript sees that 5 is a number, so T becomes number. The function returns T[], which is number[]."
+    },
+    {
+      "kind": "definition",
+      "heading": "Utility types",
+      "description": "Utility types are built-in helpers that make a new type from an existing type. You do not need to write the new type by hand.",
+      "eli5": "You have a full form. A helper gives you a copy with some boxes removed or made optional.",
+      "code": "type UserUpdate = Partial<User>;"
+    },
+    {
+      "kind": "cheatsheet",
+      "heading": "Common utility types",
+      "items": [
+        {
+          "cmd": "Partial<User>",
+          "does": "All fields become optional"
+        },
+        {
+          "cmd": "Required<User>",
+          "does": "All fields become required"
+        },
+        {
+          "cmd": "Pick<User, \"id\" | \"name\">",
+          "does": "Keeps only the listed fields"
+        },
+        {
+          "cmd": "Omit<User, \"password\">",
+          "does": "Removes the listed fields"
+        },
+        {
+          "cmd": "Record<string, number>",
+          "does": "Object with string keys and number values"
+        },
+        {
+          "cmd": "Readonly<User>",
+          "does": "Fields cannot be reassigned"
+        }
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "User has id, name and password. What does Omit<User, \"password\"> contain?",
+      "choices": [
+        "Only password",
+        "id, name and password, all optional",
+        "id and name",
+        "Nothing"
+      ],
+      "answer": 2,
+      "explanation": "Omit removes the listed fields and keeps the rest. So id and name stay."
+    },
+    {
+      "kind": "definition",
+      "heading": "Component and props",
+      "description": "A React component is a function that returns UI. Props are the inputs passed to it by the parent.",
+      "eli5": "A component is a stamp. Props are the ink colour you give it. Same stamp, different colour each time.",
+      "code": "const Hello = ({ name }: { name: string }) => <p>Hi {name}</p>;"
+    },
+    {
+      "kind": "definition",
+      "heading": "useState",
+      "description": "useState keeps a value inside a component between renders. Calling the set function saves a new value and makes React render the component again.",
+      "eli5": "A scoreboard. When you change the score with the button, the board shows the new number.",
+      "code": "const [count, setCount] = useState(0);"
+    },
+    {
+      "kind": "cheatsheet",
+      "heading": "Common hooks",
+      "items": [
+        {
+          "cmd": "useState(0)",
+          "does": "Keeps a value. Changing it renders again"
+        },
+        {
+          "cmd": "useEffect(fn, deps)",
+          "does": "Runs code after render, to sync with outside systems"
+        },
+        {
+          "cmd": "useRef(null)",
+          "does": "Keeps a value or DOM node. Changing it does not render again"
+        },
+        {
+          "cmd": "useMemo(fn, deps)",
+          "does": "Saves a calculated value until deps change"
+        },
+        {
+          "cmd": "useCallback(fn, deps)",
+          "does": "Saves a function until deps change"
+        },
+        {
+          "cmd": "useContext(Ctx)",
+          "does": "Reads a value shared by a parent provider"
+        }
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "What happens when you call setCount(count + 1)?",
+      "choices": [
+        "The count variable changes at once on the same line",
+        "The page reloads",
+        "Nothing happens until you call render()",
+        "React saves the new value and renders the component again"
+      ],
+      "answer": 3,
+      "explanation": "The set function asks React for a new render. The new value is seen in the next render, not on the same line."
+    },
+    {
+      "kind": "mistake",
+      "heading": "Changing state directly",
+      "mistake": "People push into a state array or change a field on a state object. React sees the same object and does not render again.",
+      "fix": "Make a new array or object and pass it to the set function.",
+      "code": "setItems([...items, newItem]);"
+    },
+    {
+      "kind": "definition",
+      "heading": "useEffect",
+      "description": "useEffect runs code after the component renders. Use it to connect to things outside React, like a timer, a subscription or the browser API.",
+      "eli5": "After you enter a room, you switch on the fan. When you leave, you switch it off. The switch-off is the cleanup.",
+      "code": "useEffect(() => { document.title = title; }, [title]);"
+    },
+    {
+      "kind": "cheatsheet",
+      "heading": "useEffect patterns",
+      "items": [
+        {
+          "cmd": "useEffect(fn, [])",
+          "does": "Runs once after the first render"
+        },
+        {
+          "cmd": "useEffect(fn, [a, b])",
+          "does": "Runs after first render and when a or b changes"
+        },
+        {
+          "cmd": "useEffect(fn)",
+          "does": "Runs after every render"
+        },
+        {
+          "cmd": "return () => clearInterval(id)",
+          "does": "Cleanup. Runs before the next effect and on unmount"
+        }
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "When does useEffect(fn, []) run in production?",
+      "choices": [
+        "Once, after the first render",
+        "After every render",
+        "Never",
+        "Only when state changes"
+      ],
+      "answer": 0,
+      "explanation": "An empty dependency array means nothing can change, so the effect runs only after the first render. In development, Strict Mode runs it one extra time to find bugs."
+    },
+    {
+      "kind": "mistake",
+      "heading": "Hooks inside conditions",
+      "mistake": "People call a hook inside an if, a loop or a nested function. React needs hooks to be called in the same order on every render.",
+      "fix": "Call hooks only at the top level of the component. Put the condition inside the hook instead.",
+      "code": "useEffect(() => { if (open) load(); }, [open]);"
+    },
+    {
+      "kind": "definition",
+      "heading": "App Router",
+      "description": "The App Router is the Next.js routing system that uses the app folder. Each folder is a part of the URL, and a page.tsx file makes that URL open a page.",
+      "eli5": "Folders are like rooms in a house. The folder path is the address. page.tsx is the door that lets people enter.",
+      "code": "app/about/page.tsx  ->  /about"
+    },
+    {
+      "kind": "definition",
+      "heading": "Server Component",
+      "description": "In the app folder, components are Server Components by default. They run on the server, can fetch data directly, and cannot use state or effects.",
+      "eli5": "A kitchen cooks the food and sends the ready plate to your table. You do not see the cooking.",
+      "code": "const Page = async () => { const data = await getData(); return <List data={data} />; };"
+    },
+    {
+      "kind": "definition",
+      "heading": "\"use client\"",
+      "description": "Put \"use client\" at the top of a file to make it a Client Component. Client Components run in the browser and can use state, effects and click handlers.",
+      "eli5": "Some food must be finished at your table, like mixing a salad. \"use client\" says: this part is done at the table.",
+      "code": "\"use client\";"
+    },
+    {
+      "kind": "cheatsheet",
+      "heading": "App Router files",
+      "items": [
+        {
+          "cmd": "app/page.tsx",
+          "does": "The home page at /"
+        },
+        {
+          "cmd": "app/layout.tsx",
+          "does": "Shared wrapper for all pages. Root layout has html and body"
+        },
+        {
+          "cmd": "app/blog/[slug]/page.tsx",
+          "does": "Dynamic route, for example /blog/hello"
+        },
+        {
+          "cmd": "loading.tsx",
+          "does": "Shown while the page is loading"
+        },
+        {
+          "cmd": "error.tsx",
+          "does": "Shown when the page throws an error. Must be a Client Component"
+        },
+        {
+          "cmd": "app/api/users/route.ts",
+          "does": "API endpoint with GET, POST and other handlers"
+        }
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "In the App Router, which file makes the URL /dashboard open a page?",
+      "choices": [
+        "app/dashboard.tsx",
+        "app/dashboard/page.tsx",
+        "app/dashboard/index.tsx",
+        "pages/dashboard/layout.tsx"
+      ],
+      "answer": 1,
+      "explanation": "A folder gives the URL part. Only a page.tsx file inside it makes that URL open a page."
+    },
+    {
+      "kind": "quiz",
+      "question": "You add useState to a component in the app folder and get an error. What is the fix?",
+      "choices": [
+        "Rename the file to .jsx",
+        "Move the file to the public folder",
+        "Add \"use client\" at the top of the file",
+        "Add async to the component"
+      ],
+      "answer": 2,
+      "explanation": "Components in the app folder are Server Components by default. Hooks like useState work only in Client Components."
+    },
+    {
+      "kind": "cheatsheet",
+      "heading": "Useful commands",
+      "items": [
+        {
+          "cmd": "npx tsc --noEmit",
+          "does": "Checks types without writing output files"
+        },
+        {
+          "cmd": "npx tsc --init",
+          "does": "Creates a tsconfig.json file"
+        },
+        {
+          "cmd": "\"strict\": true",
+          "does": "tsconfig option that turns on all strict type checks"
+        },
+        {
+          "cmd": "npx create-next-app@latest",
+          "does": "Creates a new Next.js project"
+        },
+        {
+          "cmd": "npm run dev",
+          "does": "Runs the dev script from package.json"
+        }
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "What is the difference between any and unknown?",
+      "choices": [
+        "They are the same",
+        "unknown works only for strings",
+        "any is checked more strictly than unknown",
+        "unknown must be checked before use, any skips all checks"
+      ],
+      "answer": 3,
+      "explanation": "Both accept any value. With unknown, TypeScript makes you narrow the type first, so it is the safe choice."
+    }
+  ]
+}

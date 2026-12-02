@@ -1,0 +1,251 @@
+{
+  "id": "vim",
+  "title": "Vim",
+  "match": [],
+  "slides": [
+    {
+      "kind": "definition",
+      "heading": "Vim",
+      "description": "Vim is a text editor you control with the keyboard. Neovim is a newer editor that works the same way.",
+      "eli5": "It is like driving a car with gears. It takes practice, then your hands do it without thinking.",
+      "code": "nvim notes.txt"
+    },
+    {
+      "kind": "definition",
+      "heading": "Mode",
+      "description": "A mode decides what your keys do. The same key does different things in different modes.",
+      "eli5": "It is like a phone. On the dial screen, keys type numbers. In a game, the same screen does other things."
+    },
+    {
+      "kind": "definition",
+      "heading": "Normal mode",
+      "description": "Vim starts in Normal mode. Here keys are commands: move, delete, copy, paste.",
+      "eli5": "It is like holding a TV remote. Each button does an action. It does not type letters.",
+      "code": "Esc"
+    },
+    {
+      "kind": "definition",
+      "heading": "Insert mode",
+      "description": "In Insert mode, keys type text like a normal editor. Press Esc to go back to Normal mode.",
+      "eli5": "It is like picking up a pen. Now you write. You put the pen down when you finish.",
+      "code": "i"
+    },
+    {
+      "kind": "cheatsheet",
+      "heading": "Start typing",
+      "items": [
+        {"cmd": "i", "does": "Insert before the cursor"},
+        {"cmd": "a", "does": "Insert after the cursor"},
+        {"cmd": "I", "does": "Insert at the start of the line"},
+        {"cmd": "A", "does": "Insert at the end of the line"},
+        {"cmd": "o", "does": "Open a new line below"},
+        {"cmd": "O", "does": "Open a new line above"}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "Which key takes you back to Normal mode?",
+      "choices": ["Enter", "Esc", "Tab", "q"],
+      "answer": 1,
+      "explanation": "Esc leaves Insert or Visual mode and returns to Normal mode."
+    },
+    {
+      "kind": "mistake",
+      "heading": "Typing in Normal mode",
+      "mistake": "Typing text while still in Normal mode. Each letter runs a command and changes the file.",
+      "fix": "Press u to undo. Then press i to enter Insert mode before you type.",
+      "code": "u"
+    },
+    {
+      "kind": "cheatsheet",
+      "heading": "Save and quit",
+      "items": [
+        {"cmd": ":w", "does": "Save the file"},
+        {"cmd": ":q", "does": "Quit"},
+        {"cmd": ":wq", "does": "Save and quit"},
+        {"cmd": ":q!", "does": "Quit without saving"},
+        {"cmd": "ZZ", "does": "Save if changed, then quit"},
+        {"cmd": ":e file", "does": "Open another file"}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "How do you quit without saving your changes?",
+      "choices": [":w", ":wq", "ZZ", ":q!"],
+      "answer": 3,
+      "explanation": ":q! quits and throws away the changes. :wq and ZZ save first."
+    },
+    {
+      "kind": "definition",
+      "heading": "Motion",
+      "description": "A motion is a key that moves the cursor. Examples: w moves one word forward, $ moves to the line end.",
+      "eli5": "It is like steps in a board game. One key means one kind of move.",
+      "code": "w"
+    },
+    {
+      "kind": "cheatsheet",
+      "heading": "Motions",
+      "items": [
+        {"cmd": "h j k l", "does": "Left, down, up, right"},
+        {"cmd": "w", "does": "Next word start"},
+        {"cmd": "b", "does": "Previous word start"},
+        {"cmd": "0", "does": "Start of the line"},
+        {"cmd": "$", "does": "End of the line"},
+        {"cmd": "gg / G", "does": "First line / last line"}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "Where does G take the cursor?",
+      "choices": ["To the last line of the file", "To the first line of the file", "To the end of the line", "To the next word"],
+      "answer": 0,
+      "explanation": "G goes to the last line. gg goes to the first line."
+    },
+    {
+      "kind": "definition",
+      "heading": "Operator",
+      "description": "An operator is an action: d deletes, c changes, y copies. You join it with a motion.",
+      "eli5": "It is like saying 'cut' and then pointing where to cut. Action first, then the place.",
+      "code": "dw"
+    },
+    {
+      "kind": "cheatsheet",
+      "heading": "Edits",
+      "items": [
+        {"cmd": "x", "does": "Delete one character"},
+        {"cmd": "dd", "does": "Delete the line"},
+        {"cmd": "yy", "does": "Copy (yank) the line"},
+        {"cmd": "p", "does": "Paste after the cursor"},
+        {"cmd": "u", "does": "Undo"},
+        {"cmd": "Ctrl + r", "does": "Redo"}
+      ]
+    },
+    {
+      "kind": "definition",
+      "heading": "Text object",
+      "description": "A text object is a piece of text like a word or the text inside quotes. iw is a word. i\" is inside quotes.",
+      "eli5": "It is like saying 'the whole box' in place of pointing at each item in it.",
+      "code": "ci\""
+    },
+    {
+      "kind": "quiz",
+      "question": "What does ciw do?",
+      "choices": ["Copies the word", "Deletes the line", "Deletes the word and starts Insert mode", "Moves to the next word"],
+      "answer": 2,
+      "explanation": "c is change and iw is inner word. It removes the word and lets you type a new one."
+    },
+    {
+      "kind": "quiz",
+      "question": "What does 3dd do?",
+      "choices": ["Deletes 3 lines", "Deletes 3 characters", "Deletes 3 words", "Deletes line number 3"],
+      "answer": 0,
+      "explanation": "A number before a command repeats it. dd deletes a line, so 3dd deletes 3 lines."
+    },
+    {
+      "kind": "definition",
+      "heading": "Dot repeat",
+      "description": "The . key repeats your last change. You make a change once and repeat it in other places.",
+      "eli5": "It is like a rubber stamp. You set it once, then press it again and again.",
+      "code": "."
+    },
+    {
+      "kind": "definition",
+      "heading": "Visual mode",
+      "description": "Visual mode selects text. v selects characters, V selects full lines, Ctrl + v selects a block.",
+      "eli5": "It is like marking text with a highlighter first. Then you decide what to do with it.",
+      "code": "V"
+    },
+    {
+      "kind": "cheatsheet",
+      "heading": "Search",
+      "items": [
+        {"cmd": "/text", "does": "Search forward for text"},
+        {"cmd": "?text", "does": "Search backward for text"},
+        {"cmd": "n", "does": "Go to the next match"},
+        {"cmd": "N", "does": "Go to the previous match"},
+        {"cmd": "*", "does": "Search for the word under the cursor"},
+        {"cmd": ":noh", "does": "Clear the search highlight"}
+      ]
+    },
+    {
+      "kind": "definition",
+      "heading": "Substitute",
+      "description": "The :s command finds text and replaces it. % means the whole file. g means every match in a line.",
+      "eli5": "It is like telling a helper: 'wherever you see this name, write that name'.",
+      "code": ":%s/old/new/g"
+    },
+    {
+      "kind": "quiz",
+      "question": "Which command replaces every 'cat' with 'dog' in the whole file?",
+      "choices": [":s/cat/dog", "/cat/dog", ":%s/cat/dog/g", ":r/cat/dog/g"],
+      "answer": 2,
+      "explanation": "% covers all lines and g covers every match in each line."
+    },
+    {
+      "kind": "mistake",
+      "heading": "Replace changes only one",
+      "mistake": "Running :s/old/new and expecting the whole file to change. It changes only the first match on the current line.",
+      "fix": "Add % for all lines and g for all matches in each line.",
+      "code": ":%s/old/new/g"
+    },
+    {
+      "kind": "definition",
+      "heading": "Register",
+      "description": "A register is a named place that holds copied or deleted text. You pick one with \" and a letter.",
+      "eli5": "It is like a row of labelled boxes. You put text in box a and take it out later.",
+      "code": "\"ayy"
+    },
+    {
+      "kind": "cheatsheet",
+      "heading": "Registers",
+      "items": [
+        {"cmd": "\"ayy", "does": "Copy the line into register a"},
+        {"cmd": "\"ap", "does": "Paste from register a"},
+        {"cmd": "\"+y", "does": "Copy to the system clipboard"},
+        {"cmd": "\"+p", "does": "Paste from the system clipboard"},
+        {"cmd": "\"0p", "does": "Paste the last yanked text"},
+        {"cmd": ":reg", "does": "Show all registers"}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "In Visual mode, which keys copy the selection to the system clipboard?",
+      "choices": ["yy", "\"ay", "\"0y", "\"+y"],
+      "answer": 3,
+      "explanation": "The + register is the system clipboard. Other apps can then paste the text."
+    },
+    {
+      "kind": "mistake",
+      "heading": "Paste gives deleted text",
+      "mistake": "Copying with yy, then deleting with dd, then pasting with p. It pastes the deleted line, not the copied one.",
+      "fix": "Paste from register 0. It always holds the last yanked text.",
+      "code": "\"0p"
+    },
+    {
+      "kind": "definition",
+      "heading": "Window (split)",
+      "description": "A window is a view of a file. You can split the screen and see two files, or two parts of one file.",
+      "eli5": "It is like opening two books side by side on one table.",
+      "code": ":vsplit"
+    },
+    {
+      "kind": "cheatsheet",
+      "heading": "Windows",
+      "items": [
+        {"cmd": ":split", "does": "Split into top and bottom"},
+        {"cmd": ":vsplit", "does": "Split into left and right"},
+        {"cmd": "Ctrl + w w", "does": "Go to the next window"},
+        {"cmd": "Ctrl + w h/j/k/l", "does": "Go to the window in that direction"},
+        {"cmd": "Ctrl + w c", "does": "Close the current window"},
+        {"cmd": "Ctrl + w o", "does": "Keep only the current window"}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "Which keys move the cursor to the next window?",
+      "choices": [":vsplit", "Ctrl + w w", "Ctrl + r", "gg"],
+      "answer": 1,
+      "explanation": "Ctrl + w starts window commands. A second w moves to the next window."
+    }
+  ]
+}

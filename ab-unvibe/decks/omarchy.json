@@ -1,0 +1,248 @@
+{
+  "id": "omarchy",
+  "title": "Omarchy Linux",
+  "match": [],
+  "slides": [
+    {
+      "kind": "definition",
+      "heading": "Omarchy",
+      "description": "Omarchy is a ready-made Linux setup. It is built on Arch Linux and uses Hyprland for windows.",
+      "eli5": "It is like a new house that already has furniture. You move in and start working."
+    },
+    {
+      "kind": "definition",
+      "heading": "Hyprland",
+      "description": "Hyprland is the tiling window manager in Omarchy. It places windows side by side for you.",
+      "eli5": "It is like a tray with dividers. Each new item gets its own slot, and nothing overlaps."
+    },
+    {
+      "kind": "definition",
+      "heading": "Super key",
+      "description": "Super is the Windows key (or Command key on a Mac keyboard). Most Omarchy shortcuts start with it.",
+      "eli5": "It is like the main door key. You need it first to open almost everything.",
+      "code": "Super + K"
+    },
+    {
+      "kind": "cheatsheet",
+      "heading": "Open things",
+      "items": [
+        {"cmd": "Super + Space", "does": "Open the app launcher"},
+        {"cmd": "Super + Alt + Space", "does": "Open the Omarchy menu"},
+        {"cmd": "Super + Escape", "does": "Open the system menu (suspend, restart)"},
+        {"cmd": "Super + K", "does": "Show all key bindings"},
+        {"cmd": "Super + Return", "does": "Open the terminal"},
+        {"cmd": "Super + Shift + Return", "does": "Open the browser"}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "Which keys open the Omarchy menu?",
+      "choices": ["Super + Space", "Super + Escape", "Super + Alt + Space", "Super + Return"],
+      "answer": 2,
+      "explanation": "Super + Alt + Space opens the Omarchy menu. Super + Space opens only the app launcher."
+    },
+    {
+      "kind": "definition",
+      "heading": "Omarchy menu",
+      "description": "One menu to control the system. It has Install, Remove, Update and more.",
+      "eli5": "It is like the reception desk of a hotel. You go to one place and ask for anything.",
+      "code": "Super + Alt + Space"
+    },
+    {
+      "kind": "cheatsheet",
+      "heading": "Window keys",
+      "items": [
+        {"cmd": "Super + W", "does": "Close the window"},
+        {"cmd": "Super + F", "does": "Full screen"},
+        {"cmd": "Super + T", "does": "Switch between tiling and floating"},
+        {"cmd": "Super + J", "does": "Flip the split (horizontal or vertical)"},
+        {"cmd": "Super + Arrow", "does": "Move focus to the window in that direction"},
+        {"cmd": "Super + Shift + Arrow", "does": "Swap with the window in that direction"}
+      ]
+    },
+    {
+      "kind": "definition",
+      "heading": "Workspace",
+      "description": "A workspace is one screen of windows. You keep different work on different workspaces.",
+      "eli5": "It is like having many desks. One desk for code, one desk for email.",
+      "code": "Super + 2"
+    },
+    {
+      "kind": "cheatsheet",
+      "heading": "Workspace keys",
+      "items": [
+        {"cmd": "Super + 1/2/3/4", "does": "Go to that workspace"},
+        {"cmd": "Super + Tab", "does": "Go to the next workspace"},
+        {"cmd": "Super + Shift + Tab", "does": "Go to the previous workspace"},
+        {"cmd": "Super + Shift + 1/2/3/4", "does": "Move the window to that workspace"},
+        {"cmd": "Super + S", "does": "Show the scratchpad workspace"},
+        {"cmd": "Super + Alt + S", "does": "Move the window to the scratchpad"}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "What does Super + W do?",
+      "choices": ["Closes the window", "Opens Wifi controls", "Opens a new workspace", "Opens the browser"],
+      "answer": 0,
+      "explanation": "Super + W closes the focused window. Wifi controls are on Super + Ctrl + W."
+    },
+    {
+      "kind": "mistake",
+      "heading": "Ctrl + C in the terminal",
+      "mistake": "Pressing Ctrl + C in the terminal to copy text. This stops the running program.",
+      "fix": "Use Super + C to copy and Super + V to paste. They work in every app.",
+      "code": "Super + C"
+    },
+    {
+      "kind": "definition",
+      "heading": "Universal clipboard",
+      "description": "Super + C, Super + X and Super + V copy, cut and paste in every app. Cut does not work in the terminal.",
+      "eli5": "It is like one pen that writes on every kind of paper. You do not need a different pen for each.",
+      "code": "Super + V"
+    },
+    {
+      "kind": "cheatsheet",
+      "heading": "Clipboard and capture",
+      "items": [
+        {"cmd": "Super + C", "does": "Copy"},
+        {"cmd": "Super + V", "does": "Paste"},
+        {"cmd": "Super + Ctrl + V", "does": "Open the clipboard manager"},
+        {"cmd": "Print Screen", "does": "Take a screenshot"},
+        {"cmd": "Alt + Print Screen", "does": "Start or stop screen recording"},
+        {"cmd": "Super + Print Screen", "does": "Colour picker"}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "Which key takes a screenshot?",
+      "choices": ["Super + S", "Print Screen", "Alt + Print Screen", "Super + Ctrl + V"],
+      "answer": 1,
+      "explanation": "Print Screen takes a screenshot. Alt + Print Screen is for screen recording."
+    },
+    {
+      "kind": "definition",
+      "heading": "Theme",
+      "description": "A theme changes the colours of the whole system at once. You can pick it with keys or a command.",
+      "eli5": "It is like changing the paint of every room in the house with one switch.",
+      "code": "Super + Ctrl + Shift + Space"
+    },
+    {
+      "kind": "cheatsheet",
+      "heading": "System controls",
+      "items": [
+        {"cmd": "Super + Ctrl + A", "does": "Audio controls"},
+        {"cmd": "Super + Ctrl + B", "does": "Bluetooth controls"},
+        {"cmd": "Super + Ctrl + W", "does": "Wifi controls"},
+        {"cmd": "Super + Ctrl + T", "does": "Activity monitor (btop)"},
+        {"cmd": "Super + Ctrl + L", "does": "Lock the computer"},
+        {"cmd": "Super + Ctrl + N", "does": "Toggle nightlight"}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "Which keys open the Bluetooth controls?",
+      "choices": ["Super + B", "Super + Shift + B", "Super + Alt + B", "Super + Ctrl + B"],
+      "answer": 3,
+      "explanation": "System controls use Super + Ctrl. B is for Bluetooth, W for Wifi, A for audio."
+    },
+    {
+      "kind": "definition",
+      "heading": "omarchy command",
+      "description": "The omarchy command controls the system from the terminal. Run it alone to see the common commands.",
+      "eli5": "It is like a remote control. One remote, and each button does one job.",
+      "code": "omarchy commands --all"
+    },
+    {
+      "kind": "cheatsheet",
+      "heading": "omarchy commands",
+      "items": [
+        {"cmd": "omarchy update", "does": "Update Omarchy and system packages"},
+        {"cmd": "omarchy theme list", "does": "List the themes"},
+        {"cmd": "omarchy theme set <name>", "does": "Apply a theme"},
+        {"cmd": "omarchy font list", "does": "List the fonts"},
+        {"cmd": "omarchy debug", "does": "Print debugging information"},
+        {"cmd": "omarchy <group> --help", "does": "Show help for a command group"}
+      ]
+    },
+    {
+      "kind": "definition",
+      "heading": "Package",
+      "description": "A package is one piece of software. Arch uses pacman for packages. Omarchy gives a simpler command and a menu.",
+      "eli5": "It is like ordering one item from a shop. You name it, and it comes to your home.",
+      "code": "omarchy pkg add <package>"
+    },
+    {
+      "kind": "definition",
+      "heading": "AUR",
+      "description": "The AUR has packages uploaded by users. The Arch team does not check them. Install from the menu: Install > AUR.",
+      "eli5": "It is like a street market next to the main shop. More choice, but nobody checks the goods."
+    },
+    {
+      "kind": "mistake",
+      "heading": "Updating with pacman",
+      "mistake": "Running pacman -Syu or yay -Syu to update. This can skip the config updates Omarchy needs.",
+      "fix": "Use the Omarchy menu: Update > Omarchy. Or run the omarchy command.",
+      "code": "omarchy update"
+    },
+    {
+      "kind": "quiz",
+      "question": "What is the right way to update Omarchy?",
+      "choices": ["pacman -Syu", "omarchy update", "yay -Syu", "omarchy pkg add"],
+      "answer": 1,
+      "explanation": "omarchy update also runs the migrations. pacman -Syu and yay -Syu can skip them."
+    },
+    {
+      "kind": "definition",
+      "heading": "Snapshot",
+      "description": "A snapshot is a saved copy of the system. Omarchy takes one before every update.",
+      "eli5": "It is like taking a photo of your room before you move things. You can put it all back later."
+    },
+    {
+      "kind": "quiz",
+      "question": "Which command removes a package?",
+      "choices": ["omarchy pkg add", "omarchy remove", "omarchy debug", "omarchy pkg drop"],
+      "answer": 3,
+      "explanation": "omarchy pkg drop removes a package. omarchy pkg add installs one."
+    },
+    {
+      "kind": "cheatsheet",
+      "heading": "Shell tools",
+      "items": [
+        {"cmd": "ff", "does": "Fuzzy find files with a preview"},
+        {"cmd": "Ctrl + R", "does": "Fuzzy search the command history"},
+        {"cmd": "rg <pattern> <path>", "does": "Search inside files"},
+        {"cmd": "fd <name>", "does": "Find a file by name"},
+        {"cmd": "lsa", "does": "List files, with hidden ones"},
+        {"cmd": "lt", "does": "Show a two-level nested listing"}
+      ]
+    },
+    {
+      "kind": "definition",
+      "heading": "zoxide",
+      "description": "On Omarchy, cd remembers the folders you visited. You can jump to one with part of its name.",
+      "eli5": "It is like an auto driver who knows your usual places. You say half the name and he takes you there.",
+      "code": "cd oma"
+    },
+    {
+      "kind": "quiz",
+      "question": "What does ff do in the terminal?",
+      "choices": ["Fuzzy finds files with a preview", "Makes the window full screen", "Formats a drive", "Lists the fonts"],
+      "answer": 0,
+      "explanation": "ff is an alias that uses fzf to find files. Full screen is Super + F."
+    },
+    {
+      "kind": "mistake",
+      "heading": "omarchy reinstall",
+      "mistake": "Running omarchy reinstall for a small problem. It resets the config files and overwrites your changes.",
+      "fix": "After a bad update, restart and pick the pre-update snapshot in the boot menu. Use reinstall only when config files are broken.",
+      "code": "omarchy reinstall"
+    },
+    {
+      "kind": "quiz",
+      "question": "After a bad update, how do you go back?",
+      "choices": ["Run pacman -Syu again", "Press Super + Escape", "Restart and pick the pre-update snapshot", "Run omarchy theme list"],
+      "answer": 2,
+      "explanation": "Omarchy takes a snapshot before each update. You pick it in the boot loader menu after a restart."
+    }
+  ]
+}

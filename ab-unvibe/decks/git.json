@@ -1,0 +1,289 @@
+{
+  "id": "git",
+  "title": "Git",
+  "match": [],
+  "slides": [
+    {
+      "kind": "definition",
+      "heading": "Commit",
+      "description": "A commit is a saved snapshot of your project at one point in time. Each commit has a message and a unique ID (hash).",
+      "eli5": "It is like taking a photo of your school notebook. Later you can look at the photo to see how the page was that day.",
+      "code": "git commit -m \"Add login page\""
+    },
+    {
+      "kind": "definition",
+      "heading": "Staging area",
+      "description": "The staging area holds the changes that will go into the next commit. You pick the changes with git add.",
+      "eli5": "You put the toys you want to take on a trip into a bag. Only the toys in the bag go on the trip.",
+      "code": "git add src/app.ts"
+    },
+    {
+      "kind": "cheatsheet",
+      "heading": "Daily basics",
+      "items": [
+        {"cmd": "git status", "does": "Shows changed, staged and untracked files"},
+        {"cmd": "git add <file>", "does": "Stages a file for the next commit"},
+        {"cmd": "git commit -m \"msg\"", "does": "Saves staged changes as a commit"},
+        {"cmd": "git diff", "does": "Shows changes that are not staged yet"},
+        {"cmd": "git diff --staged", "does": "Shows changes that are staged"},
+        {"cmd": "git log --oneline", "does": "Shows commit history, one line each"}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "You changed a file but did not run git add. What does git commit -m \"x\" do with that change?",
+      "choices": [
+        "It commits the change",
+        "It leaves the change out of the commit",
+        "It deletes the change",
+        "It stashes the change"
+      ],
+      "answer": 1,
+      "explanation": "A plain git commit saves only staged changes. The unstaged change stays in your working folder."
+    },
+    {
+      "kind": "definition",
+      "heading": "Branch",
+      "description": "A branch is a name that points to one commit. When you commit on a branch, the name moves to the new commit.",
+      "eli5": "It is like a bookmark in a book. When you read more pages, you move the bookmark forward.",
+      "code": "git switch -c feature/login"
+    },
+    {
+      "kind": "definition",
+      "heading": "HEAD",
+      "description": "HEAD shows where you are now. It usually points to your current branch.",
+      "eli5": "It is the \"You are here\" mark on a map in a shopping mall.",
+      "code": "git log -1 HEAD"
+    },
+    {
+      "kind": "cheatsheet",
+      "heading": "Branches",
+      "items": [
+        {"cmd": "git branch", "does": "Lists local branches"},
+        {"cmd": "git switch <name>", "does": "Moves to an existing branch"},
+        {"cmd": "git switch -c <name>", "does": "Creates a new branch and moves to it"},
+        {"cmd": "git branch -d <name>", "does": "Deletes a branch that is already merged"},
+        {"cmd": "git branch -m <new>", "does": "Renames the current branch"}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "What is a Git branch?",
+      "choices": [
+        "A name that points to a commit",
+        "A full copy of all project files",
+        "A backup stored on the server",
+        "A folder inside the project"
+      ],
+      "answer": 0,
+      "explanation": "A branch is only a small pointer to one commit. That is why creating a branch is very fast."
+    },
+    {
+      "kind": "definition",
+      "heading": "Merge",
+      "description": "Merge joins the work of another branch into your current branch. It keeps the history of both branches as it was.",
+      "eli5": "Two friends each write half of a story. Merge puts both halves into one book.",
+      "code": "git merge feature/login"
+    },
+    {
+      "kind": "definition",
+      "heading": "Rebase",
+      "description": "Rebase moves your commits so they start from the tip of another branch. It creates new commits with new IDs.",
+      "eli5": "You built a small tower on an old table. Rebase lifts your blocks and builds them again on the new table.",
+      "code": "git rebase main"
+    },
+    {
+      "kind": "cheatsheet",
+      "heading": "Merge and rebase",
+      "items": [
+        {"cmd": "git merge <branch>", "does": "Joins that branch into the current branch"},
+        {"cmd": "git merge --abort", "does": "Stops a merge and goes back to before it"},
+        {"cmd": "git rebase <branch>", "does": "Replays your commits on top of that branch"},
+        {"cmd": "git rebase --continue", "does": "Continues after you fix a conflict"},
+        {"cmd": "git rebase --abort", "does": "Stops the rebase and goes back to before it"}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "What is the main difference between merge and rebase?",
+      "choices": [
+        "Merge works only on remote branches",
+        "Rebase never causes conflicts",
+        "Rebase rewrites commits, merge keeps them as they are",
+        "Merge deletes the other branch"
+      ],
+      "answer": 2,
+      "explanation": "Rebase makes new copies of your commits with new IDs. Merge keeps the old commits and can add one merge commit."
+    },
+    {
+      "kind": "mistake",
+      "heading": "Rebasing a shared branch",
+      "mistake": "Rebasing a branch that other people have already pulled. Their history no longer matches yours.",
+      "fix": "Rebase only your own branches that nobody else uses. On a shared branch, use merge.",
+      "code": "git merge main"
+    },
+    {
+      "kind": "definition",
+      "heading": "Stash",
+      "description": "Stash saves your uncommitted changes to a side list and cleans your working folder. You can bring them back later.",
+      "eli5": "You are drawing, and mother calls you for lunch. You put the drawing in a drawer and take it out after lunch.",
+      "code": "git stash"
+    },
+    {
+      "kind": "cheatsheet",
+      "heading": "Stash",
+      "items": [
+        {"cmd": "git stash", "does": "Saves tracked changes and cleans the folder"},
+        {"cmd": "git stash -u", "does": "Also saves untracked files"},
+        {"cmd": "git stash list", "does": "Shows all saved stashes"},
+        {"cmd": "git stash pop", "does": "Brings back the latest stash and removes it from the list"},
+        {"cmd": "git stash apply", "does": "Brings back the latest stash and keeps it in the list"},
+        {"cmd": "git stash drop", "does": "Deletes the latest stash"}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "What is the difference between git stash pop and git stash apply?",
+      "choices": [
+        "pop works only on untracked files",
+        "apply creates a new commit",
+        "There is no difference",
+        "pop removes the stash from the list, apply keeps it"
+      ],
+      "answer": 3,
+      "explanation": "Both bring the changes back. pop also removes the stash from the list if there is no conflict."
+    },
+    {
+      "kind": "definition",
+      "heading": "Remote",
+      "description": "A remote is a copy of the repository in another place, like GitHub. The default remote name is origin.",
+      "eli5": "You keep one notebook at home and one at school. The school notebook is the remote.",
+      "code": "git remote -v"
+    },
+    {
+      "kind": "cheatsheet",
+      "heading": "Remotes",
+      "items": [
+        {"cmd": "git clone <url>", "does": "Downloads a repository to your computer"},
+        {"cmd": "git remote -v", "does": "Lists remotes and their URLs"},
+        {"cmd": "git fetch", "does": "Downloads new commits, does not change your files"},
+        {"cmd": "git pull", "does": "Fetches, then merges into your current branch"},
+        {"cmd": "git push", "does": "Uploads your commits to the remote"},
+        {"cmd": "git push -u origin <branch>", "does": "Pushes a new branch and links it to the remote"}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "What does git fetch do?",
+      "choices": [
+        "Uploads your commits to the remote",
+        "Downloads new commits but does not change your working files",
+        "Downloads and merges into your current branch",
+        "Deletes local branches that are gone on the remote"
+      ],
+      "answer": 1,
+      "explanation": "fetch only updates your copy of the remote branches. git pull is fetch plus merge."
+    },
+    {
+      "kind": "definition",
+      "heading": "Reset",
+      "description": "Reset moves your current branch back to an older commit. --soft keeps changes staged, --mixed keeps them unstaged, --hard deletes them.",
+      "eli5": "You go back a few pages in your notebook and start again from there.",
+      "code": "git reset --soft HEAD~1"
+    },
+    {
+      "kind": "definition",
+      "heading": "Revert",
+      "description": "Revert makes a new commit that undoes an older commit. History is not rewritten, so it is safe on shared branches.",
+      "eli5": "You wrote a wrong line in pen. You do not tear the page. You write a new line that says the old one is cancelled.",
+      "code": "git revert <commit>"
+    },
+    {
+      "kind": "definition",
+      "heading": "Restore",
+      "description": "Restore brings a file back to an earlier state. It can discard changes in the working folder or unstage a file.",
+      "eli5": "You made a mess of one drawing. You take a fresh copy of that same drawing from the photo album.",
+      "code": "git restore <file>"
+    },
+    {
+      "kind": "cheatsheet",
+      "heading": "Undo commands",
+      "items": [
+        {"cmd": "git restore <file>", "does": "Discards unstaged changes in that file"},
+        {"cmd": "git restore --staged <file>", "does": "Unstages the file, keeps the changes"},
+        {"cmd": "git reset --soft HEAD~1", "does": "Undoes the last commit, keeps changes staged"},
+        {"cmd": "git reset HEAD~1", "does": "Undoes the last commit, keeps changes unstaged"},
+        {"cmd": "git reset --hard HEAD~1", "does": "Undoes the last commit and deletes its changes"},
+        {"cmd": "git revert <commit>", "does": "Adds a new commit that undoes that commit"}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "A bad commit is already pushed to a shared main branch. What is the safe way to undo it?",
+      "choices": [
+        "git reset --hard HEAD~1 and force push",
+        "git stash",
+        "git restore .",
+        "git revert <commit>"
+      ],
+      "answer": 3,
+      "explanation": "revert adds a new commit and does not rewrite history. Other people can pull it without problems."
+    },
+    {
+      "kind": "mistake",
+      "heading": "reset --hard with unsaved work",
+      "mistake": "Running git reset --hard when you have uncommitted changes. Those changes are deleted and Git cannot bring them back.",
+      "fix": "Run git status first. Commit or stash your changes before a hard reset.",
+      "code": "git stash"
+    },
+    {
+      "kind": "mistake",
+      "heading": "Plain force push",
+      "mistake": "Using git push --force. It can overwrite commits that a teammate pushed after your last fetch.",
+      "fix": "Use --force-with-lease. It stops the push if the remote branch has commits you have not fetched.",
+      "code": "git push --force-with-lease"
+    },
+    {
+      "kind": "definition",
+      "heading": "Reflog",
+      "description": "The reflog is a local list of every place HEAD has pointed to. You can use it to find commits that look lost.",
+      "eli5": "It is like a diary of every room you walked into today. You can read it to go back to a room.",
+      "code": "git reflog"
+    },
+    {
+      "kind": "cheatsheet",
+      "heading": "Fixing mistakes",
+      "items": [
+        {"cmd": "git commit --amend", "does": "Changes the last commit (message or files)"},
+        {"cmd": "git reflog", "does": "Shows where HEAD was before"},
+        {"cmd": "git reset --hard <hash>", "does": "Moves the branch back to a commit from the reflog"},
+        {"cmd": "git cherry-pick <hash>", "does": "Copies one commit onto the current branch"},
+        {"cmd": "git branch <name> <hash>", "does": "Makes a branch at a lost commit"}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "You ran git reset --hard and lost a commit. Which command helps you find it?",
+      "choices": [
+        "git reflog",
+        "git status",
+        "git stash list",
+        "git remote -v"
+      ],
+      "answer": 0,
+      "explanation": "The reflog still lists the old commit hash. You can reset or make a branch at that hash."
+    },
+    {
+      "kind": "quiz",
+      "question": "You made a commit on main by mistake and did not push. You want to keep the changes staged and remove the commit. Which command?",
+      "choices": [
+        "git revert HEAD",
+        "git reset --hard HEAD~1",
+        "git reset --soft HEAD~1",
+        "git restore ."
+      ],
+      "answer": 2,
+      "explanation": "--soft removes the commit and keeps its changes staged. Then you can switch to a new branch and commit there."
+    }
+  ]
+}
