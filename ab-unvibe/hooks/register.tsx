@@ -644,9 +644,6 @@ export const register: Register = on => {
           <Text size="body" dimColor>{`${now.index + 1} / ${deck.slides.length}`}</Text>
         </Box>
         {pick.why !== '' && <Text size="body" color="warning">{pick.why}</Text>}
-        {pick.why === '' && weak.length > 0 && (
-          <Text size="body" dimColor>{`Weak: ${weak.slice(0, 2).map(item => item.rec.label).join(' · ')}`}</Text>
-        )}
 
         {slide.kind === 'definition' && (
           <Box flexDirection="column" gap="md">
