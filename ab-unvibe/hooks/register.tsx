@@ -428,7 +428,7 @@ export const register: Register = on => {
     await $.command.register({
       name: 'unvibe',
       description: 'Open the learning slides pane',
-      argumentHint: 'stats | settings',
+      argumentHint: 'on | off | stats | settings',
     })
     await load($).catch(() => undefined)
     $.clock.every(1000, () => {
@@ -449,6 +449,12 @@ export const register: Register = on => {
   on('command.run', { command: 'unvibe' }, async ($, e) => {
     await load($)
     const word = e.args.trim().toLowerCase()
+    if (word === 'off') {
+      await saveSettings($, { autoOpen: false })
+
+      return { text: 'Unvibe is off. The pane will not open by itself. Type /unvibe on to turn it on again.' }
+    }
+    if (word === 'on') await saveSettings($, { autoOpen: true })
     const screen = word === 'stats' ? 'stats' : word === 'settings' ? 'settings' : 'slides'
     await bump($, { screen })
     if ((await read($, view)) === null) await advance($)
@@ -458,11 +464,12 @@ export const register: Register = on => {
   })
 
   on('prompt.submit', async ($, e, next) => {
+    if (!memory.settings.autoOpen) return next(e)
     memory.isWorking = true
     memory.taskTopic = ''
     await bump($, { isDone: false, note: '' })
       .then(() => advance($))
-      .then(() => (memory.settings.autoOpen ? open($) : undefined))
+      .then(() => open($))
       .catch(() => undefined)
 
     return next(e)
@@ -548,9 +555,9 @@ export const register: Register = on => {
         <Box flexDirection="column" gap="md" padding="md">
           <Text size="title" weight="bold">Settings</Text>
           <Box flexDirection="column" gap="sm">
+            {row('Unvibe (opens on every message)', settings.autoOpen ? 'On' : 'Off', 'set-open', () => saveSettings($, { autoOpen: !settings.autoOpen }))}
             {row('Seconds per slide', `${settings.seconds}s`, 'set-speed', () => saveSettings($, { seconds: nextSpeed }))}
             {row('Play mode (mix, one topic, match project)', settings.mode, 'set-mode', () => applyTopics($, { mode: nextMode }, false))}
-            {row('Open the pane on every message', settings.autoOpen ? 'On' : 'Off', 'set-open', () => saveSettings($, { autoOpen: !settings.autoOpen }))}
             {row('Repeat slides I got wrong', settings.repeatWeak ? 'On' : 'Off', 'set-weak', () => saveSettings($, { repeatWeak: !settings.repeatWeak }))}
             {row('Show slides about what Claude is doing', settings.taskAware ? 'On' : 'Off', 'set-task', () => saveSettings($, { taskAware: !settings.taskAware }))}
             {row('Generated slides (uses tokens)', settings.generate ? 'On' : 'Off', 'set-gen', () => saveSettings($, { generate: !settings.generate }))}

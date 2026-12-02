@@ -34,7 +34,7 @@ const PANE = {
 
 const entry = (name: string) => ({ name, kind: 'file' as const, size: 1, mtimeMs: 1, isLink: false })
 
-const world = (on: On, shipped: Record<string, unknown>, data: Record<string, unknown>) => {
+const world = (on: On, shipped: Record<string, unknown>, data: Record<string, unknown>, opened: string[] = []) => {
   const own = new Map(Object.entries(shipped).map(([name, deck]) => [name, JSON.stringify(deck)]))
   const files = new Map(Object.entries(data).map(([path, value]) => [`${DATA}/${path}`, JSON.stringify(value)]))
   mock.clock(on)
@@ -59,8 +59,13 @@ const world = (on: On, shipped: Record<string, unknown>, data: Record<string, un
   })
   on('fs.exists', () => ({ value: false }))
   on('command.register', () => ({ value: { command: 'unvibe' } }))
-  on('ui.open', () => ({ value: { isPlaced: true } }))
+  on('ui.open', (_, e) => {
+    opened.push(e.id)
+
+    return { value: { isPlaced: true } }
+  })
   on('session.start', (_, e) => ({ cwd: e.cwd }))
+  on('prompt.submit', (_, e) => ({ text: e.text }))
   on('tool.call', () => ({ result: {} }))
 
   return files
@@ -156,4 +161,21 @@ test('every screen draws on every surface', async ($, on) => {
     await ui.press({ key: 'tab-slides' })
     await ui.unmount()
   }
+})
+
+test('unvibe off stops the pane from opening and unvibe on brings it back', async ($, on) => {
+  const opened: string[] = []
+  const files = world(on, { 'git.json': GIT }, {}, opened)
+
+  await $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true })
+  await $.command.run({ command: 'unvibe', args: 'off' })
+  expect(JSON.parse(files.get(`${DATA}/settings.json`) ?? '{}').autoOpen).toBe(false)
+
+  await $.prompt.submit({ text: 'hello' })
+  expect(opened.length).toBe(0)
+
+  await $.command.run({ command: 'unvibe', args: 'on' })
+  expect(JSON.parse(files.get(`${DATA}/settings.json`) ?? '{}').autoOpen).toBe(true)
+  await $.prompt.submit({ text: 'hello' })
+  expect(opened.length).toBe(2)
 })

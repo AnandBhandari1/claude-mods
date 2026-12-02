@@ -30,6 +30,7 @@ In a terminal Claude Code session:
 
 - Send any message. The pane opens by itself.
 - `/unvibe` opens the pane by hand. `/unvibe stats` and `/unvibe settings` open those screens.
+- `/unvibe off` turns it off: the pane stops opening by itself. `/unvibe on` turns it on again. The same switch is in Settings.
 - Keys in the pane: 1 to 4 answer a quiz, g is "Got it", a is "Show again", n is next, b is back, p is pause.
 
 ## Your data
