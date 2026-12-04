@@ -179,3 +179,30 @@ test('unvibe off stops the pane from opening and unvibe on brings it back', asyn
   await $.prompt.submit({ text: 'hello' })
   expect(opened.length).toBe(2)
 })
+
+test('the why tab asks the session and shows the labelled answer', async ($, on) => {
+  const prompts: string[] = []
+  world(on, { 'git.json': GIT }, {})
+  on('model.fork', (_, e) => {
+    prompts.push(e.prompt)
+
+    return {
+      value: {
+        isAnswered: true,
+        text: 'Goal: Fix the login bug.\nApproach: Read the code, then changed one line.\nWhy: The error pointed at that line.\nOther options: Rewrite the file. Too risky.\nLearn: Read the error first.',
+        usage: { input_tokens: 0, output_tokens: 0, cache_creation_input_tokens: 0, cache_read_input_tokens: 0 },
+        effort: 'low',
+      },
+    }
+  })
+
+  await $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true })
+  await $.command.run({ command: 'unvibe', args: 'why' })
+
+  const ui = await $.ui.mount(PANE)
+  await ui.press({ key: 'why-ask' })
+  expect(prompts.length).toBe(1)
+  expect((await ui.find({ type: 'Text', text: /^Why$/ }))?.text).toBe('Why')
+  expect((await ui.find({ type: 'Text', text: /error pointed/ }))?.text).toBe('The error pointed at that line.')
+  await ui.unmount()
+})

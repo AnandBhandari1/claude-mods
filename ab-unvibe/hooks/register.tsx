@@ -54,6 +54,17 @@ const extTopics: Record<string, string> = {
   jsx: 'typescript-react',
 }
 const panel = '#171c26'
+const WHY_PROMPT = [
+  'A learner is watching this session and wants to understand your last turn.',
+  'Explain why you worked the way you did, not only what you ran.',
+  'Answer with exactly 5 lines and nothing else. Each line starts with its label and a colon:',
+  'Goal: what the user wanted, in one sentence.',
+  'Approach: what you did, in one or two sentences.',
+  'Why: why you picked this approach, in one or two sentences.',
+  'Other options: one or two other ways and why you did not pick them.',
+  'Learn: one thing the learner should remember from this turn.',
+  'Use simple plain English and short sentences. No markdown, no lists, no code blocks.',
+].join('\n')
 
 const view = atom({ plugin: 'ab-unvibe', key: 'view' } as const, null)
 const ui = atom({ plugin: 'ab-unvibe', key: 'ui' } as const, {
@@ -83,6 +94,7 @@ const memory = {
   requeue: [] as (Pick & { at: number })[],
   taskQueue: [] as Pick[],
   history: [] as Pick[],
+  why: [] as { label: string; body: string }[],
 }
 
 const parse = <T,>(text: string, fallback: T): T => {
@@ -421,6 +433,28 @@ const noteCommand = (command: string) => {
   if (memory.settings.taskAware) queueTask(matchCommand(command))
 }
 
+const explainWhy = async ($: EngineInterface) => {
+  await bump($, { busy: 'Asking Claude why...', note: '' })
+  const reply = await $.model.fork({ prompt: WHY_PROMPT }).catch(() => null)
+  if (!reply || !reply.isAnswered) {
+    const reason = reply && !reply.isAnswered ? reply.reason : 'error'
+    const note = reason === 'nothing-to-fork' ? 'Nothing to explain yet. Send Claude a message first.' : 'Could not get an answer this time.'
+
+    return bump($, { busy: '', note })
+  }
+  memory.why = reply.text
+    .split('\n')
+    .map(line => line.trim())
+    .filter(line => line !== '')
+    .map(line => {
+      const at = line.indexOf(':')
+
+      return at > 0 && at < 20 ? { label: line.slice(0, at), body: line.slice(at + 1).trim() } : { label: '', body: line }
+    })
+
+  return bump($, { busy: '', note: '' })
+}
+
 const open = ($: EngineInterface) => $.ui.open({ id: PANE, title: TITLE })
 
 export const register: Register = on => {
@@ -428,7 +462,7 @@ export const register: Register = on => {
     await $.command.register({
       name: 'unvibe',
       description: 'Open the learning slides pane',
-      argumentHint: 'on | off | stats | settings',
+      argumentHint: 'on | off | why | stats | settings',
     })
     await load($).catch(() => undefined)
     $.clock.every(1000, () => {
@@ -455,7 +489,7 @@ export const register: Register = on => {
       return { text: 'Unvibe is off. The pane will not open by itself. Type /unvibe on to turn it on again.' }
     }
     if (word === 'on') await saveSettings($, { autoOpen: true })
-    const screen = word === 'stats' ? 'stats' : word === 'settings' ? 'settings' : 'slides'
+    const screen = word === 'stats' ? 'stats' : word === 'settings' ? 'settings' : word === 'why' ? 'why' : 'slides'
     await bump($, { screen })
     if ((await read($, view)) === null) await advance($)
     await open($)
@@ -519,6 +553,7 @@ export const register: Register = on => {
       <Box gap="sm">
         <Button key="tab-slides" label="Slides" variant={state.screen === 'slides' ? 'primary' : 'secondary'} onPress={() => go('slides')} />
         <Button key="tab-stats" label="Stats" variant={state.screen === 'stats' ? 'primary' : 'secondary'} onPress={() => go('stats')} />
+        <Button key="tab-why" label="Why" variant={state.screen === 'why' ? 'primary' : 'secondary'} onPress={() => go('why')} />
         <Button key="tab-settings" label="Settings" variant={state.screen === 'settings' ? 'primary' : 'secondary'} onPress={() => go('settings')} />
       </Box>
     )
@@ -570,6 +605,25 @@ export const register: Register = on => {
           </Box>
           {memory.projectTopic !== '' && <Text size="heading" dimColor>{`This project matches: ${deckById(memory.projectTopic)?.title ?? ''}`}</Text>}
           {tabs}
+        </Box>
+      )
+    }
+
+    if (state.screen === 'why') {
+      return (
+        <Box flexDirection="column" gap="md" padding="md">
+          {tabs}
+          <Text size="title" weight="bold">Why Claude did it this way</Text>
+          <Text size="heading" dimColor>Claude explains its last turn: the goal, the approach, the reason and the other options. It uses tokens, so it runs only when you press the button.</Text>
+          {state.busy === '' && <Button key="why-ask" label={memory.why.length > 0 ? 'Explain the last turn again' : 'Explain the last turn'} variant="primary" onPress={() => explainWhy($)} />}
+          {state.busy !== '' && <Text size="heading" color="warning">{state.busy}</Text>}
+          {state.note !== '' && <Text size="heading" color="warning">{state.note}</Text>}
+          {memory.why.map(item => (
+            <Box flexDirection="column" backgroundColor={panel} padding="sm">
+              {item.label !== '' && <Text size="heading" weight="bold" color={accents.definition}>{item.label}</Text>}
+              <Text size="heading">{item.body}</Text>
+            </Box>
+          ))}
         </Box>
       )
     }
